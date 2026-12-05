@@ -134,6 +134,22 @@ def cta_box(text):
 
 FORM = (SRC / "partials/form.html").read_text()
 
+def service_auto(page):
+    """Sources, last reviewed, related services and near-you pills for service pages."""
+    svc = page["service"]
+    sname = next(x["name"] for x in SERVICES if x["slug"] == svc)
+    out = ['<div class="wrap narrow">']
+    if page.get("citations"):
+        lis = "".join(f'<li><a href="{u}" rel="noopener">{html.escape(n)}</a></li>' for n, u in page["citations"])
+        out.append(f'<h2>Sources</h2><ul class="sources">{lis}</ul>')
+    out.append(f'<p class="note">Last reviewed {SITE["updated_human"]}. This guide is general information, not professional advice. See our <a href="/editorial-policy/">editorial policy</a>.</p></div>')
+    rel = [x for x in SERVICES if x["slug"] in page.get("related", [])]
+    cards = "".join((f'<a class="card card-link" href="{svc_url(x)}">' if svc_url(x) in LIVE else '<div class="card">') +
+                    f'{icon(x["icon"])}<h3>{x["name"]}</h3><p>{x["desc"]}</p>' + ('</a>' if svc_url(x) in LIVE else '</div>') for x in rel)
+    out.append(f'<section class="sec"><div class="wrap"><h2>Related HVAC services</h2><div class="grid grid-3">{cards}</div></div></section>')
+    out.append(f'<section class="sec"><div class="wrap"><h2>{sname} near you</h2><p>We take {re.sub(r"\b(ac|hvac)\b", lambda m: m.group(1).upper(), sname.lower())} requests in every state. Find yours:</p>{states_grid()}</div></section>')
+    return "".join(out)
+
 def expand(body, page):
     body = body.replace("{{SERVICES_GRID}}", services_grid())
     body = body.replace("{{STATES_BY_DEMAND}}", states_by_demand())
@@ -213,6 +229,19 @@ def page_schema(page, faqs):
         wp["hasPart"] = [{"@type": "Service", "name": s["name"], **({"url": url(svc_url(s))} if svc_url(s) in LIVE else {})} for s in SERVICES]
     if page.get("schema_type") == "CollectionPage" and page.get("collection") == "states":
         wp["about"] = [HVAC_ENTITY, {"@type": "Country", "name": "United States", "sameAs": "https://en.wikipedia.org/wiki/United_States"}]
+    if page.get("service"):
+        sv = next(x for x in SERVICES if x["slug"] == page["service"])
+        g.append(business_node())
+        node = {"@type": "Service", "@id": pid + "#service", "name": sv["name"], "serviceType": page.get("service_type", sv["name"]),
+                "description": page["description"], "url": pid, "provider": {"@id": BIZ_ID},
+                "areaServed": {"@type": "Country", "name": "United States", "sameAs": "https://en.wikipedia.org/wiki/United_States"},
+                "availableChannel": {"@type": "ServiceChannel", "serviceUrl": BASE + "/contact/",
+                                     **({"servicePhone": {"@type": "ContactPoint", "telephone": PHONE_TEL, "contactType": "customer service"}} if HAS_PHONE else {})}}
+        g.append(node)
+        wp["about"] = [{"@id": pid + "#service"}] + ([page["about_entity"]] if page.get("about_entity") else [])
+        if page.get("mentions"):
+            wp["mentions"] = page["mentions"]
+        wp["mainEntity"] = {"@id": pid + "#service"}
     if page.get("citations"):
         wp["citation"] = [{"@type": "CreativeWork", "name": n, "url": u} for n, u in page["citations"]]
     g.append(wp)
@@ -278,6 +307,8 @@ def breadcrumb_html(page):
 
 def render(page):
     body = expand(page["body"], page)
+    if page.get("service"):
+        body += service_auto(page)
     faqs = extract_faqs(body)
     canonical = url(page["path"])
     robots = "noindex,follow" if page.get("noindex") else "index,follow,max-image-preview:large"

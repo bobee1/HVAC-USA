@@ -115,6 +115,37 @@ for path,p in pages.items():
         g=fk_grade(p.main_text); legal=path in ("/privacy-policy/","/terms/","/disclaimer/","/accessibility/","/editorial-policy/")
         check(f"{path} reading grade <=9 (legal exempt)", legal or g<=9.5, f"FK {g:.1f}, {len(words(mt))} words")
 
+# service pages: keyword placement + length
+import json as _j
+for f in sorted((ROOT/"src/content/services").glob("*.html")):
+    meta=_j.loads(re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->",f.read_text(),re.S).group(1))
+    p=pages[meta["path"]]; kw=meta["keyword"].replace(" near me","")
+    mw=words(" ".join(p.main_text)); first=" ".join(mw[:100]).lower()
+    h1=" ".join(h[1] for h in p.h if h[0]==1).lower(); h2=" ".join(h[1] for h in p.h if h[0]==2).lower()
+    check(f"{meta['path']} keyword in title+meta", kw in p.title.lower() and kw in p.desc.lower(), kw)
+    check(f"{meta['path']} keyword in H1", kw in h1, h1)
+    check(f"{meta['path']} keyword in first 100 words", kw in first, "")
+    check(f"{meta['path']} keyword in an H2", kw in h2, "")
+    body=re.sub(r"<!--meta.*?-->","",f.read_text(),flags=re.S)
+    body=re.sub(r"\{\{(CALL_BUTTON|IMG:[^}]*|ICON:[^}]*)\}\}","",body)
+    body=re.sub(r"\{\{(CTA|LINK:[^|]*\|)","",body).replace("}}","")
+    cw=len(words(re.sub(r"<[^>]+>"," ",body)))
+    check(f"{meta['path']} 1,000+ content words", cw>=1000, str(cw))
+    check(f"{meta['path']} has Sources", "sources" in h2, "")
+    faqn=len(re.findall(r'class="faq"', (OUT/meta["path"].strip("/")/"index.html").read_text()))
+    check(f"{meta['path']} FAQ 5-7", 5<=faqn<=7, str(faqn))
+
+# in-text inbound links (excluding nav, footer, cards, pills, buttons) >= 3 for money pages
+intext=defaultdict(int)
+for f in OUT.rglob("index.html"):
+    src=f.read_text(); m=re.search(r'<main id="main">(.*)</main>',src,re.S).group(1)
+    m=re.sub(r'<a class="card[^"]*".*?</a>','',m,flags=re.S); m=re.sub(r'<ul class="pills">.*?</ul>','',m,flags=re.S); m=re.sub(r'<a class="btn[^"]*".*?</a>','',m,flags=re.S)
+    me="/"+str(f.relative_to(OUT)).replace("index.html","")
+    for h in set(re.findall(r'href="(/(?:services|locations|blog)/[^"#]+/)"',m)):
+        if h!=me: intext[h]+=1
+low=[x for x in pages if re.match(r"/(services|locations|blog)/[^/]+/",x) and intext[x]<3]
+check("3+ in-text inbound links per money page", not low, ", ".join(f"{x}={intext[x]}" for x in low))
+
 dup_t=[t for t,v in titles.items() if len(v)>1]; dup_d=[d for d,v in descs.items() if len(v)>1]
 check("Titles unique", not dup_t, str(dup_t)); check("Metas unique", not dup_d, str(dup_d))
 

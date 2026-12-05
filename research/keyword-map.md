@@ -15,7 +15,7 @@ One cluster = one URL (no cannibalization). Volumes / KD from `keywords-2026-12-
 
 | Slug | Primary keyword (vol / KD) | Easy secondary keywords | Phase |
 |---|---|---|---|
-| `ac-repair` | ac repair (201K / 26) | ac repair service near me (6.6K / 8), home ac repair (2.9K / 8), ac unit repair (8.1K / 27), ac compressor repair (3.6K / 19) | 2 |
+| `ac-repair` | ac repair (201K / 26) | ac repair service near me (6.6K / 8), home ac repair (2.9K / 8), ac unit repair (8.1K / 27), ac compressor repair (3.6K / 19) | 2 (built) |
 | `hvac-repair` | hvac repair (135K / 47) | hvac repairman (8.1K / 25), hvac unit repair (6.6K / 31) | 2 |
 | `furnace-repair` | furnace repair (135K / 50) | gas furnace repair (14.8K / 26), gas furnace repair near me (8.1K / 11) | 2 |
 | `heat-pump-repair` | heat pump repair (40.5K / 24) | heat pump service (6.6K / 9), heat pump repair near me (14.8K / 23), heat pump repair technician (3.6K / 10) | 2 |

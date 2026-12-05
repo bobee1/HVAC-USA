@@ -25,4 +25,12 @@ Status values: **Done** · **In progress** · **Planned** · **Blocked (needs ow
 | 18 | 2026-12-05 | 1 Deploy | Commit and push Phase 1 to GitHub | Done | `bobee1/HVAC-USA` (main) | |
 | 19 | — | 1 Launch | Phone number for site-wide call buttons | Blocked (needs owner) | `src/data/site.json` → `phone_display`, `phone_e164` | Until set, buttons say "Request HVAC service" and open the form |
 | 20 | — | 1 Launch | Register comfortroute.us, connect Cloudflare Pages (output dir `site`), set RESEND_API_KEY / LEAD_TO_EMAIL / LEAD_FROM_EMAIL | Planned (owner) | — | See README |
-| 21 | — | 2 Services | 16 service pages with competitor benchmarks (Semrush browser top 10) | Planned | `src/content/services/*.html` | Next phase |
+| 21 | 2026-12-05 | 2 Research | Semrush (browser) top-10 SERP for all 16 service keywords; KD/volume re-checked for boiler (22.2K/12), thermostat installation (6.6K/50), indoor air quality services (8.1K/14), commercial hvac near me (8.1K/11) | Done | `research/serp-benchmarks-2026-12-05.md` | Competitor sites needed per-site browser approval, so content benchmarks came from search + fetch (Carrier, Indoor Temp, HomeGuide, Aire Serv) |
+| 22 | 2026-12-05 | 2 Images | 6 more Pexels photos converted to WebP (thermostat, rooftop units, ducts, radiator valve, heat pump, coil test), all < 200 KB | Done | `src/assets/img/` | |
+| 23 | 2026-12-05 | 2 Build | Service page template: Sources + last-reviewed note, related services (3), "{Service} near you" state pills, Service + HVACBusiness schema with about/mentions/citation | Done | `src/build.py` | State pills become links when state pages go live |
+| 24 | 2026-12-05 | 2 Pages | 16 service pages written (1,000–1,280 content words each; quick answer, checklist, causes table, steps, gap sections, cost factors, DIY vs pro, rules/safety, 5–6 FAQs, sources) | Done | `src/content/services/*.html` | Keyword in title, meta, H1, first 100 words, an H2 (audited) |
+| 25 | 2026-12-05 | 2 Links | In-text cross-links added so every service page has 3+ in-text inbound links | Done | home + service pages | New audit check |
+| 26 | 2026-12-05 | 2 QA | Audit extended (service keyword placement, content word count, sources, FAQ count, in-text inbound links): 435 checks, 0 failed; browser check 360/768/1280 px, no console errors | Done | `src/audit.py` | Unverified Wikipedia entity links removed from schema |
+| 27 | 2026-12-05 | 2 Deploy | Commit and push Phase 2 | Done | GitHub `main` | |
+| 28 | — | 2 Parked | "Local note" links from service pages to 2–5 location pages | Planned (Phase 3) | service pages | Added once state/city pages exist |
+| 29 | — | 3 States | 51 state pages `/locations/{state}/` | Planned | | Next phase |
