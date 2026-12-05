@@ -153,7 +153,7 @@ def shingles(path):
     m=re.sub(r'<div class="grid grid-3">.*?</div>\s*</div>','',m,flags=re.S); m=re.sub(r'<ul class="pills">.*?</ul>','',m,flags=re.S)
     w=[x.lower() for x in words(re.sub(r"<[^>]+>"," ",m))]
     return set(tuple(w[i:i+5]) for i in range(len(w)-4))
-locs=[x for x in pages if re.fullmatch(r"/locations/[^/]+/",x)]
+locs=[x for x in pages if re.fullmatch(r"/locations/[^/]+/([^/]+/)?",x)]
 SH={x:shingles(x) for x in locs}
 worst=[]
 for a in locs:
@@ -165,6 +165,11 @@ check("Location pages 60%+ unique (5-word shingles)", not low, "; ".join(low[:10
 if "-u" in sys.argv:
     for u,a,b in worst[:10]: print(f"{u:.0%} {a} ~ {b}")
     print("median", worst[len(worst)//2][0] if worst else "")
+
+# city pages: 1,200+ words of main content
+cities=[x for x in pages if re.fullmatch(r"/locations/[^/]+/[^/]+/",x)]
+short=[f"{x}={len(words(' '.join(pages[x].main_text)))}" for x in cities if len(words(" ".join(pages[x].main_text)))<1200]
+check("City pages 1,200+ words", not short, ", ".join(short[:10]))
 
 dup_t=[t for t,v in titles.items() if len(v)>1]; dup_d=[d for d,v in descs.items() if len(v)>1]
 check("Titles unique", not dup_t, str(dup_t)); check("Metas unique", not dup_d, str(dup_d))

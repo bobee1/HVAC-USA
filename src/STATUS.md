@@ -10,8 +10,10 @@ _Last updated: 2026-12-05_
 - `assets/`: `site.css` (inlined at build), `site.js`, WebP images, icons and OG image.
 - `cf/`: Cloudflare `_headers` and `_redirects`.
 
+- 78 pages after Phase 3: `gen_states.py` builds state pages; audit includes 60% uniqueness check.
+
 ## Current
-- 78 pages built: home, hubs, 16 services, 51 states, trust/legal. `gen_states.py` builds state pages; audit includes 60% uniqueness check.
+- 128 pages built. `gen_cities.py` builds 50 city pages from `data/cities_a..e.py` + `research/cities-batch1-census.csv` (7 climate types, symmetric nearest-city links, City schema). `{{CITY_GUIDES}}` token renders the hub's city list; state pages link their city guides. Audit: city pages in the uniqueness gate and 1,200+ word check.
 
 ## Coming
-- `gen_cities.py` for city pages in batches, with per-city data (county, ZIPs, climate, housing) and the same uniqueness gate.
+- Batch 2 data files (`cities_f..`) for cities 52–150, then smaller places by state; add CSV rows and climate-type mapping in `gen_cities.KIND`.

@@ -154,6 +154,10 @@ def expand(body, page):
     body = body.replace("{{SERVICES_GRID}}", services_grid())
     body = body.replace("{{STATES_BY_DEMAND}}", states_by_demand())
     body = body.replace("{{STATES_GRID}}", states_grid())
+    if "{{CITY_GUIDES}}" in body:
+        by = {s["abbr"]: s["name"] for s in STATES}
+        rows = "".join(f"<li><strong>{by[ab]}:</strong> " + ", ".join(f'{{{{LINK:{p}|HVAC in {n}}}}}' for n, p in CITY_INDEX[ab]) + "</li>" for ab in sorted(CITY_INDEX, key=lambda a: by[a]))
+        body = body.replace("{{CITY_GUIDES}}", f'<ul class="city-guides">{rows}</ul>')
     body = body.replace("{{CALL_BUTTON}}", cta_button())
     body = body.replace("{{FORM}}", FORM)
     body = body.replace("{{BRAND}}", BRAND)
@@ -370,8 +374,11 @@ def load_pages():
 PAGES = load_pages()
 import sys as _sys
 _sys.path.insert(0, str(SRC))
-from gen_states import state_pages
-PAGES += state_pages(STATES, SERVICES)
+import gen_states
+from gen_cities import city_pages, CITY_INDEX
+CITY_PAGES = city_pages(STATES, SERVICES, {ab: d["region"] for ab, d in gen_states.DETAIL.items()})
+gen_states.CITY_LINKS.update(CITY_INDEX)
+PAGES += gen_states.state_pages(STATES, SERVICES) + CITY_PAGES
 LIVE = {p["path"] for p in PAGES}
 
 def write(path, content):

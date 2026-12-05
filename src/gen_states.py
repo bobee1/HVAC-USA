@@ -164,7 +164,10 @@ def build_state(st):
         nb_html = f"<h2>HVAC service across {nm}</h2><p>Because {nm} has no land border with another state, local knowledge matters even more. Shipping times for parts, fuel delivery and travel to remote communities all affect how quickly equipment can be repaired, so plan maintenance ahead of the season that works your system hardest.</p>"
 
     # ---------- cities
-    city_list = "".join(f"<li><span>{x}</span></li>" for x in c)
+    guides = dict(CITY_LINKS.get(ab, []))
+    city_list = "".join((f'<li><a href="{guides[x]}">{x}</a></li>' if x in guides else f"<li><span>{x}</span></li>") for x in c)
+    gl = [f"{{{{LINK:{p}|HVAC services in {n}}}}}" for n, p in CITY_LINKS.get(ab, [])]
+    guide_html = (f"<p>Detailed city guides for {nm}: {fmt_list(gl)}. Each covers local climate, utilities, neighborhoods and common problems.</p>" if gl else "")
 
     # ---------- FAQ
     heat_q = " ".join(f for f in facts if any(w in f.lower() for w in ("natural gas", "electric", "petroleum", "oil", "propane")))[:600] or main_fact
@@ -258,6 +261,7 @@ def build_state(st):
 <h2>{"Neighborhoods" if ab=="DC" else "Cities"} we serve in {nm}</h2>
 <p>We arrange HVAC service in {fmt_list(c[:3])} and across {the}, including:</p>
 <ul class="pills">{city_list}</ul>
+{guide_html}
 <p>Don't see your {place_word}? We cover all of {nm}. Send your ZIP code with your request.</p>
 
 {nb_html}
@@ -292,6 +296,7 @@ def build_state(st):
             "citations": [[f"EIA: {nm} state energy profile", eia_url], ["DOE: Appliance and equipment standards", "https://www.energy.gov/eere/buildings/appliance-and-equipment-standards-program"], ["DSIRE", "https://www.dsireusa.org/"]]}
 
 SVC = {}
+CITY_LINKS = {}
 NEIGHBORS = json.loads((ROOT / "src/data/state_neighbors.json").read_text())
 BY_ABBR = {}
 

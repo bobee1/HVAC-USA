@@ -1,6 +1,6 @@
 # STATUS — ComfortRoute (comfortroute.us)
 
-_Last updated: 2026-12-05 (after Phase 3)_
+_Last updated: 2026-12-05 (after Phase 4, batch 1)_
 
 Nationwide HVAC website covering HVAC and all its sub-services, in every US state and city. Static site, built from `src/` into `site/`, hosted on Cloudflare Pages. Calls route to the owner's business. Owner: Anjam Javed.
 
@@ -18,14 +18,16 @@ Nationwide HVAC website covering HVAC and all its sub-services, in every US stat
 
 - **Phase 3, state pages (complete):** 51 state pages from EIA heating data, licensing, efficiency rules, regional breakdowns and local copy; all 60%+ unique. Service pages expanded to competitor length and linked to states with "Local notes".
 
+- **Phase 4, batch 1 (complete):** city guides for the 50 largest U.S. cities (`/locations/{state}/{city}/`), 1,344–1,578 words each, 60%+ unique, linked from state pages, the Locations hub and nearby cities.
+
 ## Current
 
-- Phases 1–3 are pushed to GitHub (78 pages).
+- Phases 1–3 and Phase 4 batch 1 are pushed to GitHub (128 pages; audit 1,649 checks, 0 failed).
 - **Waiting on the owner:** a phone number (`src/data/site.json`), lead inbox email, domain registration, Cloudflare Pages connection and Resend environment variables.
 
 ## Coming next
 
-1. **Phase 4+, city pages (all cities, in batches):** `/locations/{state}/{city}/`, each built from that place's own data and 60%+ unique.
+1. **Phase 4, batch 2+:** cities ranked 52–150, then smaller cities and towns state by state, each with its own data and 60%+ unique.
 2. **Phase 5, glossary (50+ terms) and blog** (cost guides and troubleshooting posts per the blog rules doc).
 3. **Phase 6:** full-site audit, Lighthouse check and launch checklist.
 
