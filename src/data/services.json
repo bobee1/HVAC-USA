@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "ac-repair",
+    "name": "AC Repair",
+    "desc": "Diagnosis and repair for central air conditioners that blow warm air, short-cycle, leak or won't start.",
+    "icon": "snow",
+    "live": false
+  },
+  {
+    "slug": "hvac-repair",
+    "name": "HVAC Repair",
+    "desc": "Whole-system troubleshooting when heating and cooling both act up, from controls to blowers.",
+    "icon": "wrench",
+    "live": false
+  },
+  {
+    "slug": "furnace-repair",
+    "name": "Furnace Repair",
+    "desc": "Gas and electric furnace repair for no heat, short cycling, ignition faults and odd noises.",
+    "icon": "flame",
+    "live": false
+  },
+  {
+    "slug": "heat-pump-repair",
+    "name": "Heat Pump Repair",
+    "desc": "Repairs for heat pumps stuck in one mode, icing up, or losing heat in cold snaps.",
+    "icon": "pump",
+    "live": false
+  },
+  {
+    "slug": "emergency-hvac-repair",
+    "name": "Emergency HVAC Repair",
+    "desc": "Urgent help when heat fails in a freeze or cooling fails in dangerous heat.",
+    "icon": "alert",
+    "live": false
+  },
+  {
+    "slug": "ac-installation",
+    "name": "AC Installation",
+    "desc": "New central air and AC replacement sized with a load calculation, not a guess.",
+    "icon": "snow",
+    "live": false
+  },
+  {
+    "slug": "furnace-installation",
+    "name": "Furnace Installation",
+    "desc": "Furnace replacement and new installs, including high-efficiency condensing models.",
+    "icon": "flame",
+    "live": false
+  },
+  {
+    "slug": "heat-pump-installation",
+    "name": "Heat Pump Installation",
+    "desc": "Ducted and cold-climate heat pumps that heat and cool with one system.",
+    "icon": "pump",
+    "live": false
+  },
+  {
+    "slug": "hvac-replacement",
+    "name": "HVAC Replacement",
+    "desc": "Full system change-outs when the furnace, AC or heat pump has reached the end of its life.",
+    "icon": "swap",
+    "live": false
+  },
+  {
+    "slug": "mini-split-installation",
+    "name": "Mini Split Installation",
+    "desc": "Ductless mini splits for additions, garages, older homes and rooms the ducts never reached.",
+    "icon": "split",
+    "live": false
+  },
+  {
+    "slug": "hvac-maintenance",
+    "name": "HVAC Maintenance",
+    "desc": "Seasonal tune-ups for AC, furnace and heat pump to cut breakdowns and keep efficiency up.",
+    "icon": "check",
+    "live": false
+  },
+  {
+    "slug": "air-duct-cleaning",
+    "name": "Air Duct Cleaning",
+    "desc": "Duct cleaning and inspection for dust, debris, pests and post-renovation buildup.",
+    "icon": "duct",
+    "live": false
+  },
+  {
+    "slug": "boiler-repair",
+    "name": "Boiler Repair",
+    "desc": "Hot-water and steam boiler repair for radiators and radiant floor systems.",
+    "icon": "boiler",
+    "live": false
+  },
+  {
+    "slug": "thermostat-installation",
+    "name": "Thermostat Installation",
+    "desc": "Smart and programmable thermostat installs wired and set up for your system type.",
+    "icon": "thermo",
+    "live": false
+  },
+  {
+    "slug": "indoor-air-quality",
+    "name": "Indoor Air Quality",
+    "desc": "Whole-home humidifiers, dehumidifiers, air cleaners and filtration upgrades.",
+    "icon": "air",
+    "live": false
+  },
+  {
+    "slug": "commercial-hvac",
+    "name": "Commercial HVAC",
+    "desc": "Rooftop units, split systems and maintenance plans for shops, offices and restaurants.",
+    "icon": "building",
+    "live": false
+  }
+]

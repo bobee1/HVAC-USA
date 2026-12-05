@@ -1,0 +1,5 @@
+# one trailing-slash rule is handled by Cloudflare Pages automatically (/about -> /about/)
+/index.html  /  301
+/home  /  301
+/privacy  /privacy-policy/  301
+/terms-of-use  /terms/  301

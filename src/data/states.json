@@ -1,0 +1,359 @@
+[
+  {
+    "name": "Alabama",
+    "abbr": "AL",
+    "slug": "alabama",
+    "demand": "Cooling-led",
+    "live": false
+  },
+  {
+    "name": "Alaska",
+    "abbr": "AK",
+    "slug": "alaska",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Arizona",
+    "abbr": "AZ",
+    "slug": "arizona",
+    "demand": "Cooling-led",
+    "live": false
+  },
+  {
+    "name": "Arkansas",
+    "abbr": "AR",
+    "slug": "arkansas",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "California",
+    "abbr": "CA",
+    "slug": "california",
+    "demand": "Varies by region",
+    "live": false
+  },
+  {
+    "name": "Colorado",
+    "abbr": "CO",
+    "slug": "colorado",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Connecticut",
+    "abbr": "CT",
+    "slug": "connecticut",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Delaware",
+    "abbr": "DE",
+    "slug": "delaware",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "District of Columbia",
+    "abbr": "DC",
+    "slug": "district-of-columbia",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "Florida",
+    "abbr": "FL",
+    "slug": "florida",
+    "demand": "Cooling-led",
+    "live": false
+  },
+  {
+    "name": "Georgia",
+    "abbr": "GA",
+    "slug": "georgia",
+    "demand": "Cooling-led",
+    "live": false
+  },
+  {
+    "name": "Hawaii",
+    "abbr": "HI",
+    "slug": "hawaii",
+    "demand": "Cooling-led",
+    "live": false
+  },
+  {
+    "name": "Idaho",
+    "abbr": "ID",
+    "slug": "idaho",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Illinois",
+    "abbr": "IL",
+    "slug": "illinois",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Indiana",
+    "abbr": "IN",
+    "slug": "indiana",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Iowa",
+    "abbr": "IA",
+    "slug": "iowa",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Kansas",
+    "abbr": "KS",
+    "slug": "kansas",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "Kentucky",
+    "abbr": "KY",
+    "slug": "kentucky",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "Louisiana",
+    "abbr": "LA",
+    "slug": "louisiana",
+    "demand": "Cooling-led",
+    "live": false
+  },
+  {
+    "name": "Maine",
+    "abbr": "ME",
+    "slug": "maine",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Maryland",
+    "abbr": "MD",
+    "slug": "maryland",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "Massachusetts",
+    "abbr": "MA",
+    "slug": "massachusetts",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Michigan",
+    "abbr": "MI",
+    "slug": "michigan",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Minnesota",
+    "abbr": "MN",
+    "slug": "minnesota",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Mississippi",
+    "abbr": "MS",
+    "slug": "mississippi",
+    "demand": "Cooling-led",
+    "live": false
+  },
+  {
+    "name": "Missouri",
+    "abbr": "MO",
+    "slug": "missouri",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "Montana",
+    "abbr": "MT",
+    "slug": "montana",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Nebraska",
+    "abbr": "NE",
+    "slug": "nebraska",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Nevada",
+    "abbr": "NV",
+    "slug": "nevada",
+    "demand": "Varies by region",
+    "live": false
+  },
+  {
+    "name": "New Hampshire",
+    "abbr": "NH",
+    "slug": "new-hampshire",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "New Jersey",
+    "abbr": "NJ",
+    "slug": "new-jersey",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "New Mexico",
+    "abbr": "NM",
+    "slug": "new-mexico",
+    "demand": "Varies by region",
+    "live": false
+  },
+  {
+    "name": "New York",
+    "abbr": "NY",
+    "slug": "new-york",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "North Carolina",
+    "abbr": "NC",
+    "slug": "north-carolina",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "North Dakota",
+    "abbr": "ND",
+    "slug": "north-dakota",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Ohio",
+    "abbr": "OH",
+    "slug": "ohio",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Oklahoma",
+    "abbr": "OK",
+    "slug": "oklahoma",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "Oregon",
+    "abbr": "OR",
+    "slug": "oregon",
+    "demand": "Varies by region",
+    "live": false
+  },
+  {
+    "name": "Pennsylvania",
+    "abbr": "PA",
+    "slug": "pennsylvania",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Rhode Island",
+    "abbr": "RI",
+    "slug": "rhode-island",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "South Carolina",
+    "abbr": "SC",
+    "slug": "south-carolina",
+    "demand": "Cooling-led",
+    "live": false
+  },
+  {
+    "name": "South Dakota",
+    "abbr": "SD",
+    "slug": "south-dakota",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Tennessee",
+    "abbr": "TN",
+    "slug": "tennessee",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "Texas",
+    "abbr": "TX",
+    "slug": "texas",
+    "demand": "Cooling-led",
+    "live": false
+  },
+  {
+    "name": "Utah",
+    "abbr": "UT",
+    "slug": "utah",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Vermont",
+    "abbr": "VT",
+    "slug": "vermont",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Virginia",
+    "abbr": "VA",
+    "slug": "virginia",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "Washington",
+    "abbr": "WA",
+    "slug": "washington",
+    "demand": "Varies by region",
+    "live": false
+  },
+  {
+    "name": "West Virginia",
+    "abbr": "WV",
+    "slug": "west-virginia",
+    "demand": "Heating & cooling",
+    "live": false
+  },
+  {
+    "name": "Wisconsin",
+    "abbr": "WI",
+    "slug": "wisconsin",
+    "demand": "Heating-led",
+    "live": false
+  },
+  {
+    "name": "Wyoming",
+    "abbr": "WY",
+    "slug": "wyoming",
+    "demand": "Heating-led",
+    "live": false
+  }
+]

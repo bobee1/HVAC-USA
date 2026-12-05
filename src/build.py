@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+"""ComfortRoute static site generator.
+
+Reads src/data/*.json and src/content/**/*.html (each file starts with a
+<!--meta {...} --> JSON block), wraps every page in the shared layout, adds
+JSON-LD schema, and writes the finished site to /site for Cloudflare Pages.
+
+Run:  python3 src/build.py
+"""
+import json, os, re, shutil, html
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+OUT = ROOT / "site"
+
+SITE = json.loads((SRC / "data/site.json").read_text())
+SERVICES = json.loads((SRC / "data/services.json").read_text())
+STATES = json.loads((SRC / "data/states.json").read_text())
+BASE = SITE["base_url"]
+BRAND = SITE["brand"]
+CSS = (SRC / "assets/site.css").read_text()
+CSS = re.sub(r"/\*.*?\*/", "", CSS, flags=re.S)
+CSS = re.sub(r"\s+", " ", CSS)
+CSS = re.sub(r"\s*([{};:,>])\s*", r"\1", CSS).strip()
+
+PHONE = SITE.get("phone_display", "").strip()
+PHONE_TEL = SITE.get("phone_e164", "").strip()
+HAS_PHONE = bool(PHONE and PHONE_TEL)
+
+# ---------------------------------------------------------------- icons
+ICONS = {
+ "snow": '<path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/>',
+ "wrench": '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+ "flame": '<path d="M12 2c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.2 3 2.5 3.5C11 8 11 5 12 2z"/>',
+ "pump": '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="3.5"/><path d="M15 9h3M15 12h3M15 15h3"/>',
+ "alert": '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>',
+ "swap": '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+ "split": '<rect x="2" y="5" width="20" height="8" rx="2"/><path d="M6 17c0 1.5 1 2 2 2M12 17v2M18 17c0 1.5-1 2-2 2M5 10h14"/>',
+ "check": '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+ "duct": '<path d="M3 7h12a4 4 0 0 1 4 4v10M3 13h8a2 2 0 0 1 2 2v6"/>',
+ "boiler": '<rect x="6" y="2" width="12" height="16" rx="2"/><path d="M9 22v-4M15 22v-4M10 8h4M12 11v3"/>',
+ "thermo": '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/>',
+ "air": '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',
+ "building": '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/>',
+ "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+ "map": '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ "clip": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+ "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ "menu": '<path d="M3 6h18M3 12h18M3 18h18"/>',
+}
+def icon(name, cls="ic"):
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
+
+LOGO = ('<svg class="logo-mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">'
+        '<rect width="40" height="40" rx="10" fill="#0b3a5c"/>'
+        '<path d="M11 27c0-7 6-7 9-13" stroke="#f08a24" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+        '<path d="M20 14c3 6 9 6 9 13" stroke="#5fb4f0" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+        '<circle cx="11" cy="27" r="3" fill="#f08a24"/><circle cx="29" cy="27" r="3" fill="#5fb4f0"/>'
+        '<circle cx="20" cy="13" r="3.2" fill="#fff"/></svg>')
+
+# ---------------------------------------------------------------- helpers
+def url(path):
+    return BASE + path
+
+def live_pages():
+    return {p["path"] for p in PAGES}
+
+def svc_url(s):
+    return f"/services/{s['slug']}/"
+
+def state_url(s):
+    return f"/locations/{s['slug']}/"
+
+def cta_button(cls="btn btn-primary", label=None):
+    if HAS_PHONE:
+        return f'<a class="{cls}" href="tel:{PHONE_TEL}">{icon("phone")}<span>{label or "Call " + PHONE}</span></a>'
+    return f'<a class="{cls}" href="/contact/#request">{icon("clip")}<span>{label or "Request HVAC service"}</span></a>'
+
+def img(name, alt, eager=False, cls="ph", sizes="(max-width: 760px) 100vw, 640px"):
+    from PIL import Image
+    p = SRC / f"assets/img/{name}-1280.webp"
+    w, h = Image.open(p).size
+    load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<img class="{cls}" src="/assets/img/{name}-1280.webp" '
+            f'srcset="/assets/img/{name}-640.webp 640w, /assets/img/{name}-1280.webp 1280w" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="{html.escape(alt)}" {load}>')
+
+def services_grid(link=True):
+    cards = []
+    for s in SERVICES:
+        href = svc_url(s)
+        inner = f'{icon(s["icon"])}<h3>{s["name"]}</h3><p>{s["desc"]}</p>'
+        if link and href in LIVE:
+            cards.append(f'<a class="card card-link" href="{href}">{inner}</a>')
+        else:
+            cards.append(f'<div class="card">{inner}</div>')
+    return '<div class="grid grid-3">' + "".join(cards) + "</div>"
+
+def states_grid(group=None):
+    items = []
+    for s in STATES:
+        if group and s["demand"] != group:
+            continue
+        href = state_url(s)
+        label = f'{s["name"]} <span class="abbr">{s["abbr"]}</span>'
+        if href in LIVE:
+            items.append(f'<li><a href="{href}">{label}</a></li>')
+        else:
+            items.append(f'<li><span>{label}</span></li>')
+    return '<ul class="pills">' + "".join(items) + "</ul>"
+
+def states_by_demand():
+    out = []
+    notes = {
+        "Cooling-led": "Long, hot cooling seasons. AC repair, heat pumps and humidity control lead demand.",
+        "Heating & cooling": "Real summers and real winters. Heat pumps, dual-fuel systems and twice-a-year tune-ups fit best.",
+        "Heating-led": "Long heating seasons. Furnace, boiler and cold-climate heat pump work leads demand, with AC as a summer need.",
+        "Varies by region": "Coast, desert and mountain zones sit in one state, so the right system changes from one city to the next.",
+    }
+    for g in ["Cooling-led", "Heating & cooling", "Heating-led", "Varies by region"]:
+        n = sum(1 for s in STATES if s["demand"] == g)
+        out.append(f'<div class="demand"><h3>{g} <span class="count">{n}</span></h3><p>{notes[g]}</p>{states_grid(g)}</div>')
+    return "".join(out)
+
+def call_band(text="Need heating or cooling help?"):
+    sub = "Tell us what your system is doing and where you are, and we'll set up service with a local HVAC technician."
+    return (f'<section class="band"><div class="wrap band-in"><div><h2 class="band-h">{text}</h2><p>{sub}</p></div>'
+            f'{cta_button("btn btn-accent")}</div></section>')
+
+def cta_box(text):
+    return f'<aside class="cta-box"><p>{text}</p>{cta_button()}</aside>'
+
+FORM = (SRC / "partials/form.html").read_text()
+
+def expand(body, page):
+    body = body.replace("{{SERVICES_GRID}}", services_grid())
+    body = body.replace("{{STATES_BY_DEMAND}}", states_by_demand())
+    body = body.replace("{{STATES_GRID}}", states_grid())
+    body = body.replace("{{CALL_BUTTON}}", cta_button())
+    body = body.replace("{{FORM}}", FORM)
+    body = body.replace("{{BRAND}}", BRAND)
+    body = body.replace("{{OWNER}}", SITE["owner"])
+    body = body.replace("{{UPDATED}}", SITE["updated_human"])
+    body = body.replace("{{DOMAIN}}", SITE["domain"])
+    body = re.sub(r"\{\{CTA:(.+?)\}\}", lambda m: cta_box(m.group(1)), body)
+    body = re.sub(r"\{\{IMG:(.+?)\|(.+?)(\|eager)?\}\}", lambda m: img(m.group(1), m.group(2), bool(m.group(3))), body)
+    body = re.sub(r"\{\{ICON:(\w+)\}\}", lambda m: icon(m.group(1)), body)
+    body = re.sub(r"\{\{LINK:(/[^|]*)\|(.+?)\}\}", lambda m: (f'<a href="{m.group(1)}">{m.group(2)}</a>' if m.group(1) in LIVE else m.group(2)), body)
+    return body
+
+# ---------------------------------------------------------------- schema
+ORG_ID = BASE + "/#organization"
+WEB_ID = BASE + "/#website"
+BIZ_ID = BASE + "/#business"
+
+def base_graph():
+    org = {"@type": "Organization", "@id": ORG_ID, "name": BRAND, "url": BASE + "/",
+           "logo": {"@type": "ImageObject", "url": BASE + "/assets/icons/icon-512.png", "width": 512, "height": 512},
+           "publishingPrinciples": BASE + "/editorial-policy/",
+           "founder": {"@type": "Person", "name": SITE["owner"]}}
+    if HAS_PHONE:
+        org["telephone"] = PHONE_TEL
+    web = {"@type": "WebSite", "@id": WEB_ID, "url": BASE + "/", "name": BRAND, "publisher": {"@id": ORG_ID}, "inLanguage": "en-US"}
+    return [org, web]
+
+def business_node():
+    catalog = []
+    for s in SERVICES:
+        item = {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "serviceType": s["name"]}}
+        if svc_url(s) in LIVE:
+            item["itemOffered"]["url"] = url(svc_url(s))
+        catalog.append(item)
+    biz = {"@type": "HVACBusiness", "@id": BIZ_ID, "name": BRAND, "url": BASE + "/",
+           "image": BASE + "/assets/img/technician-inspecting-home-ac-unit-1280.webp",
+           "description": "ComfortRoute arranges heating, ventilation and air conditioning service for homes and businesses across the United States.",
+           "parentOrganization": {"@id": ORG_ID},
+           "areaServed": {"@type": "Country", "name": "United States", "sameAs": "https://en.wikipedia.org/wiki/United_States"},
+           "hasOfferCatalog": {"@type": "OfferCatalog", "name": "HVAC services", "itemListElement": catalog}}
+    if HAS_PHONE:
+        biz["telephone"] = PHONE_TEL
+    return biz
+
+def crumbs_node(page):
+    items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"}]
+    for i, (name, path) in enumerate(page.get("crumbs", []), start=2):
+        items.append({"@type": "ListItem", "position": i, "name": name, "item": url(path)})
+    return {"@type": "BreadcrumbList", "@id": url(page["path"]) + "#breadcrumb", "itemListElement": items}
+
+HVAC_ENTITY = {"@type": "Thing", "name": "Heating, ventilation, and air conditioning",
+               "sameAs": "https://en.wikipedia.org/wiki/Heating,_ventilation,_and_air_conditioning"}
+
+def page_schema(page, faqs):
+    g = base_graph()
+    pid = url(page["path"])
+    wp = {"@type": page.get("schema_type", "WebPage"), "@id": pid + "#webpage", "url": pid, "name": page["title"],
+          "description": page["description"], "isPartOf": {"@id": WEB_ID}, "inLanguage": "en-US",
+          "dateModified": SITE["updated"], "publisher": {"@id": ORG_ID}}
+    if page["path"] == "/":
+        g.append(business_node())
+        wp["about"] = [{"@id": BIZ_ID}, HVAC_ENTITY]
+        wp["mentions"] = [{"@type": "Thing", "name": "Air conditioning", "sameAs": "https://en.wikipedia.org/wiki/Air_conditioning"},
+                          {"@type": "Thing", "name": "Furnace", "sameAs": "https://en.wikipedia.org/wiki/Furnace_(central_heating)"},
+                          {"@type": "Thing", "name": "Heat pump", "sameAs": "https://en.wikipedia.org/wiki/Heat_pump"},
+                          {"@type": "Country", "name": "United States", "sameAs": "https://en.wikipedia.org/wiki/United_States"}]
+        wp["primaryImageOfPage"] = {"@type": "ImageObject", "url": BASE + "/assets/img/technician-inspecting-home-ac-unit-1280.webp"}
+    else:
+        wp["about"] = page.get("about_brand") and {"@id": ORG_ID} or HVAC_ENTITY
+        wp["breadcrumb"] = {"@id": pid + "#breadcrumb"}
+        g.append(crumbs_node(page))
+    if page.get("schema_type") == "CollectionPage" and page.get("collection") == "services":
+        wp["hasPart"] = [{"@type": "Service", "name": s["name"], **({"url": url(svc_url(s))} if svc_url(s) in LIVE else {})} for s in SERVICES]
+    if page.get("schema_type") == "CollectionPage" and page.get("collection") == "states":
+        wp["about"] = [HVAC_ENTITY, {"@type": "Country", "name": "United States", "sameAs": "https://en.wikipedia.org/wiki/United_States"}]
+    if page.get("citations"):
+        wp["citation"] = [{"@type": "CreativeWork", "name": n, "url": u} for n, u in page["citations"]]
+    g.append(wp)
+    if faqs:
+        g.append({"@type": "FAQPage", "@id": pid + "#faq", "isPartOf": {"@id": pid + "#webpage"},
+                  "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
+    return json.dumps({"@context": "https://schema.org", "@graph": g}, separators=(",", ":"))
+
+def extract_faqs(body):
+    faqs = []
+    for m in re.finditer(r'<details class="faq"><summary>(.*?)</summary>\s*<div>(.*?)</div></details>', body, re.S):
+        q = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        a = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(2))).strip()
+        faqs.append((q, a))
+    return faqs
+
+# ---------------------------------------------------------------- layout
+def nav():
+    svc_items = "".join(
+        f'<li><a href="{svc_url(s)}">{s["name"]}</a></li>' for s in SERVICES if svc_url(s) in LIVE)
+    svc_items = svc_items or ""
+    return f'''<header class="hdr"><div class="wrap hdr-in">
+<a class="brand" href="/" aria-label="{BRAND} home">{LOGO}<span>{BRAND}</span></a>
+<button class="nav-tog" aria-expanded="false" aria-controls="nav" aria-label="Open menu">{icon("menu")}</button>
+<nav id="nav" class="nav" aria-label="Main"><ul>
+<li class="has-sub"><a href="/services/">Services</a>{('<ul class="sub">' + svc_items + '</ul>') if svc_items else ''}</li>
+<li><a href="/locations/">Locations</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul>{cta_button("btn btn-primary btn-sm hdr-cta")}</nav>
+</div></header>'''
+
+def footer():
+    links = [("/about/", "About"), ("/contact/", "Contact"), ("/services/", "Services"), ("/locations/", "Locations"),
+             ("/blog/", "Blog"), ("/glossary/", "Glossary"), ("/disclaimer/", "Disclaimer"), ("/editorial-policy/", "Editorial policy"),
+             ("/privacy-policy/", "Privacy policy"), ("/terms/", "Terms of use"), ("/accessibility/", "Accessibility")]
+    lis = "".join(f'<li><a href="{p}">{n}</a></li>' for p, n in links if p in LIVE)
+    svc = "".join(f'<li><a href="{svc_url(s)}">{s["name"]}</a></li>' for s in SERVICES if svc_url(s) in LIVE)
+    svc_col = f'<div><h2 class="f-h">Services</h2><ul>{svc}</ul></div>' if svc else ""
+    phone = f'<p class="f-phone"><a href="tel:{PHONE_TEL}">{icon("phone")} {PHONE}</a></p>' if HAS_PHONE else '<p class="f-phone"><a href="/contact/#request">Request HVAC service</a></p>'
+    return f'''<footer class="ftr"><div class="wrap ftr-grid">
+<div><a class="brand brand-ftr" href="/">{LOGO}<span>{BRAND}</span></a>
+<p>HVAC repair, installation and maintenance arranged for homes and businesses in all 50 states and Washington, D.C.</p>{phone}</div>
+{svc_col}
+<div><h2 class="f-h">Company</h2><ul>{lis}</ul></div>
+</div>
+<div class="wrap f-note"><p><strong>Service note:</strong> {BRAND} arranges HVAC service through local technicians, who may be independent contractors in your area. Contractors are responsible for their own licenses, permits, insurance, pricing and workmanship. Calls may be recorded for quality and training. Information on this site is general and is not professional advice. <a href="/disclaimer/">Read the full disclaimer</a>.</p>
+<p>&copy; 2026 {BRAND} &middot; {SITE["domain"]}</p></div></footer>'''
+
+def mobile_bar():
+    return f'<div class="mbar">{cta_button("btn btn-accent btn-block")}</div>'
+
+def breadcrumb_html(page):
+    if page["path"] == "/" or not page.get("crumbs"):
+        return ""
+    parts = ['<li><a href="/">Home</a></li>']
+    for i, (name, path) in enumerate(page["crumbs"]):
+        if i == len(page["crumbs"]) - 1:
+            parts.append(f'<li aria-current="page">{name}</li>')
+        else:
+            parts.append(f'<li><a href="{path}">{name}</a></li>')
+    return f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{"".join(parts)}</ol></nav>'
+
+def render(page):
+    body = expand(page["body"], page)
+    faqs = extract_faqs(body)
+    canonical = url(page["path"])
+    robots = "noindex,follow" if page.get("noindex") else "index,follow,max-image-preview:large"
+    og_img = BASE + "/assets/img/og-default.jpg"
+    schema = "" if page.get("noindex") else f'<script type="application/ld+json">{page_schema(page, faqs)}</script>'
+    return f'''<!DOCTYPE html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(page["title"])}</title>
+<meta name="description" content="{html.escape(page["description"])}">
+<link rel="canonical" href="{canonical}">
+<meta name="robots" content="{robots}">
+<meta name="theme-color" content="#0b3a5c">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}">
+<meta property="og:title" content="{html.escape(page["title"])}"><meta property="og:description" content="{html.escape(page["description"])}">
+<meta property="og:url" content="{canonical}"><meta property="og:image" content="{og_img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(page["title"])}"><meta name="twitter:description" content="{html.escape(page["description"])}"><meta name="twitter:image" content="{og_img}">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<style>{CSS}</style>
+{schema}
+</head><body class="{page.get("body_class", "")}">
+<a class="skip" href="#main">Skip to content</a>
+{nav()}
+{breadcrumb_html(page)}
+<main id="main">{body}</main>
+{call_band() if not page.get("no_band") else ""}
+{footer()}
+{mobile_bar()}
+<script src="/assets/site.js" defer></script>
+</body></html>'''
+
+# ---------------------------------------------------------------- load pages
+def load_pages():
+    pages = []
+    for f in sorted((SRC / "content").rglob("*.html")):
+        raw = f.read_text()
+        m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->\s*(.*)", raw, re.S)
+        if not m:
+            raise SystemExit(f"missing meta block: {f}")
+        meta = json.loads(m.group(1))
+        meta["body"] = m.group(2)
+        meta["src"] = str(f.relative_to(ROOT))
+        pages.append(meta)
+    return pages
+
+PAGES = load_pages()
+LIVE = {p["path"] for p in PAGES}
+
+def write(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content)
+
+def build():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(SRC / "assets/img", OUT / "assets/img")
+    shutil.copytree(SRC / "assets/icons", OUT / "assets/icons")
+    js = (SRC / "assets/site.js").read_text()
+    write(OUT / "assets/site.js", js)
+    for page in PAGES:
+        out = OUT / ("404.html" if page["path"] == "/404/" else page["path"].strip("/") + "/index.html" if page["path"] != "/" else "index.html")
+        write(out, render(page))
+    # sitemap
+    pri = lambda p: "1.0" if p == "/" else "0.9" if p.startswith("/services/") and p != "/services/" else "0.8" if p in ("/services/", "/locations/") or p.startswith("/locations/") else "0.7" if p.startswith("/blog/") else "0.4"
+    urls = "".join(f"<url><loc>{url(p['path'])}</loc><lastmod>{SITE['updated']}</lastmod><priority>{pri(p['path'])}</priority></url>"
+                   for p in PAGES if not p.get("noindex"))
+    write(OUT / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    write(OUT / "robots.txt", f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {BASE}/sitemap.xml\n")
+    write(OUT / "site.webmanifest", json.dumps({"name": BRAND, "short_name": BRAND, "start_url": "/", "display": "standalone",
+          "background_color": "#ffffff", "theme_color": "#0b3a5c",
+          "icons": [{"src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                    {"src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
+    shutil.copy(SRC / "assets/icons/favicon.ico", OUT / "favicon.ico")
+    shutil.copy(SRC / "assets/icons/og-default.jpg", OUT / "assets/img/og-default.jpg")
+    write(OUT / "_headers", (SRC / "cf/_headers").read_text())
+    write(OUT / "_redirects", (SRC / "cf/_redirects").read_text())
+    print(f"built {len(PAGES)} pages -> {OUT}")
+
+if __name__ == "__main__":
+    build()

@@ -1,0 +1,20 @@
+<form id="lead-form" class="form" novalidate>
+<div class="row"><div><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required maxlength="80"></div>
+<div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" pattern="[0-9()+\-.\s]{7,20}"></div></div>
+<div class="row"><div><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
+<div><label for="f-zip">ZIP code</label><input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" maxlength="5"></div></div>
+<label for="f-service">What do you need?</label>
+<select id="f-service" name="service" required>
+<option value="">Choose a service</option>
+<option>AC repair</option><option>Furnace repair</option><option>Heat pump repair</option><option>Emergency HVAC repair</option>
+<option>AC installation or replacement</option><option>Furnace installation or replacement</option><option>Heat pump installation</option>
+<option>Mini split installation</option><option>HVAC maintenance / tune-up</option><option>Air duct cleaning</option>
+<option>Boiler repair</option><option>Thermostat installation</option><option>Indoor air quality</option><option>Commercial HVAC</option><option>Something else</option>
+</select>
+<label for="f-msg">Tell us what the system is doing</label>
+<textarea id="f-msg" name="message" rows="4" maxlength="1500" placeholder="Example: upstairs AC runs but blows warm air since yesterday"></textarea>
+<input class="hp" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree that ComfortRoute and the HVAC contractor that handles my request may contact me by phone, text or email about this request, including by automated means. Consent is not a condition of purchase. Message and data rates may apply. See the <a href="/privacy-policy/">privacy policy</a> and <a href="/terms/">terms</a>.</span></label>
+<p><button class="btn btn-accent" type="submit">Send service request</button></p>
+<p class="form-msg" role="status" aria-live="polite"></p>
+</form>
