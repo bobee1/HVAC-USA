@@ -32,5 +32,15 @@ Status values: **Done** · **In progress** · **Planned** · **Blocked (needs ow
 | 25 | 2026-12-05 | 2 Links | In-text cross-links added so every service page has 3+ in-text inbound links | Done | home + service pages | New audit check |
 | 26 | 2026-12-05 | 2 QA | Audit extended (service keyword placement, content word count, sources, FAQ count, in-text inbound links): 435 checks, 0 failed; browser check 360/768/1280 px, no console errors | Done | `src/audit.py` | Unverified Wikipedia entity links removed from schema |
 | 27 | 2026-12-05 | 2 Deploy | Commit and push Phase 2 | Done | GitHub `main` | |
-| 28 | — | 2 Parked | "Local note" links from service pages to 2–5 location pages | Planned (Phase 3) | service pages | Added once state/city pages exist |
-| 29 | — | 3 States | 51 state pages `/locations/{state}/` | Planned | | Next phase |
+| 28 | 2026-12-05 | 3 Links | "Local note" paragraphs on all 16 service pages, each linking 2–5 relevant state pages | Done | `src/content/services/*.html` | Done in Phase 3 |
+| 29 | 2026-12-05 | 3 Research | EIA state energy profiles read in the built-in browser (eia.gov approved by owner): household heating-fuel and AC facts for all 51 states | Done | `research/eia-state-heating-2026-12-05.txt` | Census API now needs a free key; not used |
+| 30 | 2026-12-05 | 3 Research | Semrush (browser): state keyword patterns ("hvac license texas" 880/KD 20, "texas hvac license lookup" 260/KD 11, "hvac in texas" 320/KD 27; SERP = TDLR + directories) | Done | — | Licensing section added to every state page |
+| 31 | 2026-12-05 | 3 Data | Per-state data: IECC zones, DOE efficiency region, licensing agency, 12 cities, hand-written climate + local copy, problems table, 3-area regional breakdown, neighboring states | Done | `src/data/states_*.py`, `state_regions.py`, `state_neighbors.json` | |
+| 32 | 2026-12-05 | 3 Images | 4 more Pexels photos (winter homes, palm-tree/coastal homes) converted to WebP; images picked per state climate | Done | `src/assets/img/` | All < 200 KB |
+| 33 | 2026-12-05 | 3 Build | State page generator with per-state sentence variants; Service schema with areaServed State/City + Wikipedia sameAs; 7 FAQs per state | Done | `src/gen_states.py`, `src/build.py` | |
+| 34 | 2026-12-05 | 3 Pages | 51 state pages live (50 states + DC), ~1,020–1,290 body words each; states hub, home and service near-you lists now link to them | Done | `site/locations/*/` | |
+| 35 | 2026-12-05 | 3 QA | New audit check: every location page 60%+ unique vs every other (5-word shingles). Result: lowest 60%, median ~64% | Done | `src/audit.py` | |
+| 36 | 2026-12-05 | 3 Expansion | Service pages expanded to match competitors (Carrier ≈1,600–2,000 words): key-terms section, questions to ask, extra FAQs; extra sections on boiler repair and AC installation. Body copy now 1,224–1,619 words (≈1,500–1,900 rendered) | Done | `src/data/service_expansions.py`, service pages | |
+| 37 | 2026-12-05 | 3 QA | Audit: 1,048 checks, 0 failed; browser test 360/768/1280 px, no console errors | Done | | |
+| 38 | 2026-12-05 | 3 Deploy | Commit and push Phase 3 | Done | GitHub `main` | |
+| 39 | — | 4 Cities | City pages `/locations/{state}/{city}/` for every US city/town, in batches | Planned | | Needs a full place list (Census API key recommended) |

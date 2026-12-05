@@ -11,8 +11,7 @@ _Last updated: 2026-12-05_
 - `cf/`: Cloudflare `_headers` and `_redirects`.
 
 ## Current
-- 27 pages built (home, hubs, 16 services, trust and legal). Phone not set: CTAs fall back to the /contact/ form.
+- 78 pages built: home, hubs, 16 services, 51 states, trust/legal. `gen_states.py` builds state pages; audit includes 60% uniqueness check.
 
 ## Coming
-- State and city page generator from data files, with a 5-word shingle uniqueness check added to `audit.py`.
-- "Local note" links from service pages to location pages.
+- `gen_cities.py` for city pages in batches, with per-city data (county, ZIPs, climate, housing) and the same uniqueness gate.

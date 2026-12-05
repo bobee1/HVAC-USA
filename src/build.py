@@ -242,6 +242,17 @@ def page_schema(page, faqs):
         if page.get("mentions"):
             wp["mentions"] = page["mentions"]
         wp["mainEntity"] = {"@id": pid + "#service"}
+    if page.get("location"):
+        loc = page["location"]
+        g.append(business_node())
+        area = {"@type": loc["type"], "name": loc["name"], "sameAs": loc["wiki"],
+                "containedInPlace": {"@type": "Country", "name": "United States"}}
+        g.append({"@type": "Service", "@id": pid + "#service", "name": f"HVAC services in {loc['name']}",
+                  "serviceType": "Heating, ventilation and air conditioning service", "provider": {"@id": BIZ_ID},
+                  "areaServed": area, "url": pid,
+                  "availableChannel": {"@type": "ServiceChannel", "serviceUrl": BASE + "/contact/"}})
+        wp["about"] = [{"@id": pid + "#service"}, HVAC_ENTITY]
+        wp["mentions"] = [area]
     if page.get("citations"):
         wp["citation"] = [{"@type": "CreativeWork", "name": n, "url": u} for n, u in page["citations"]]
     g.append(wp)
@@ -357,6 +368,10 @@ def load_pages():
     return pages
 
 PAGES = load_pages()
+import sys as _sys
+_sys.path.insert(0, str(SRC))
+from gen_states import state_pages
+PAGES += state_pages(STATES, SERVICES)
 LIVE = {p["path"] for p in PAGES}
 
 def write(path, content):

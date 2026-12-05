@@ -146,6 +146,26 @@ for f in OUT.rglob("index.html"):
 low=[x for x in pages if re.match(r"/(services|locations|blog)/[^/]+/",x) and intext[x]<3]
 check("3+ in-text inbound links per money page", not low, ", ".join(f"{x}={intext[x]}" for x in low))
 
+# location pages: >=60% unique 5-word shingles vs every other location page
+def shingles(path):
+    src=(OUT/path.strip("/")/"index.html").read_text()
+    m=re.search(r'<main id="main">(.*)</main>',src,re.S).group(1)
+    m=re.sub(r'<div class="grid grid-3">.*?</div>\s*</div>','',m,flags=re.S); m=re.sub(r'<ul class="pills">.*?</ul>','',m,flags=re.S)
+    w=[x.lower() for x in words(re.sub(r"<[^>]+>"," ",m))]
+    return set(tuple(w[i:i+5]) for i in range(len(w)-4))
+locs=[x for x in pages if re.fullmatch(r"/locations/[^/]+/",x)]
+SH={x:shingles(x) for x in locs}
+worst=[]
+for a in locs:
+    mn=min((1-len(SH[a]&SH[b])/len(SH[a]), b) for b in locs if b!=a) if len(locs)>1 else (1,"")
+    worst.append((mn[0],a,mn[1]))
+worst.sort()
+low=[f"{a} vs {b}: {u:.0%}" for u,a,b in worst if u<0.60]
+check("Location pages 60%+ unique (5-word shingles)", not low, "; ".join(low[:10]) + (f" | lowest {worst[0][0]:.0%}" if worst else ""))
+if "-u" in sys.argv:
+    for u,a,b in worst[:10]: print(f"{u:.0%} {a} ~ {b}")
+    print("median", worst[len(worst)//2][0] if worst else "")
+
 dup_t=[t for t,v in titles.items() if len(v)>1]; dup_d=[d for d,v in descs.items() if len(v)>1]
 check("Titles unique", not dup_t, str(dup_t)); check("Metas unique", not dup_d, str(dup_d))
 

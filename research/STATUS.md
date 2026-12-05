@@ -8,8 +8,7 @@ _Last updated: 2026-12-05_
 - `keyword-map.md`: primary and secondary keyword per URL, sitemap and phase plan.
 
 ## Current
-- Phase 2 benchmarks complete; boiler, thermostat and IAQ keywords re-checked in the browser.
+- EIA state heating facts (51 states) and state keyword patterns recorded; Phase 3 complete.
 
 ## Coming
-- Phase 3: state-level keyword checks to rank states and cities by demand and KD.
-- Phase 4: city data sources (Census place list, ACS housing age and heating fuel, NOAA climate normals).
+- Phase 4: full city/town list per state with population (Census API key, or an approved alternate source) and city keyword checks in Semrush (browser) to order batches by demand.

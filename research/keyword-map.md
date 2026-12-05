@@ -34,7 +34,7 @@ One cluster = one URL (no cannibalization). Volumes / KD from `keywords-2026-12-
 
 ## Location pages
 
-- `/locations/{state}/` — 50 states + DC: "HVAC services in {State}" — Phase 3.
+- `/locations/{state}/` — 50 states + DC: "HVAC services in {State}" — Phase 3 (built). Secondary: "hvac license {state} (lookup)".
 - `/locations/{state}/{city}/` — every city/town (no exceptions, per owner): "HVAC services in {City}, {ST}" — Phase 4+, published in batches, each page built from that place's own data (climate, housing age, fuel mix, utilities, permits) to stay 60%+ unique.
 
 ## Blog & glossary
