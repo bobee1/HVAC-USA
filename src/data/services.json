@@ -196,7 +196,7 @@
   "name": "UV Light for HVAC",
   "desc": "UV-C lamps that keep the indoor coil and drain pan clean of mold and biofilm, installed in the air handler.",
   "icon": "air",
-  "live": false,
+  "live": true,
   "cat": "air"
  },
  {
