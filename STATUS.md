@@ -25,6 +25,11 @@ Nationwide HVAC website covering HVAC and all its sub-services, in every US stat
 - Phases 1–3 and Phase 4 batch 1 are pushed to GitHub (128 pages; audit 1,649 checks, 0 failed).
 - **Waiting on the owner:** a phone number (`src/data/site.json`), lead inbox email, domain registration, Cloudflare Pages connection and Resend environment variables.
 
+## Upgrade in progress (owner chose option C)
+Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SERP, competitor pages, checked local facts (permits, utility rebates, climate, events), a city photo, and hand-written copy in `src/content/locations/{state}/{city}.html`. Research notes go in `research/cities/`.
+- Done: **Houston** (2,588 words vs competitors ≈1,000–2,300).
+- Next: Phoenix, Los Angeles, Dallas, San Antonio, New York, Chicago, then the rest by demand.
+
 ## Coming next
 
 1. **Phase 4, batch 2+:** cities ranked 52–150, then smaller cities and towns state by state, each with its own data and 60%+ unique.

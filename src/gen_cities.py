@@ -431,7 +431,7 @@ def ordinal(n):
 STATE_REGION = {}
 CITY_PATH = {}
 
-def city_pages(states, services, state_regions):
+def city_pages(states, services, state_regions, skip=()):
     SVC.update({s["slug"]: s["name"] for s in services})
     STATES.update({s["abbr"]: s for s in states})
     STATE_REGION.update(state_regions)
@@ -449,7 +449,8 @@ def city_pages(states, services, state_regions):
     pages = []
     for s in sorted(slugs, key=lambda x: int(CENSUS[(DATA[x]["short"] if (DATA[x]["short"], DATA[x]["st"]) in CENSUS else DATA[x]["name"], DATA[x]["st"])]["rank"])):
         nb = sorted((dist, o) for o, dist in links[s].items())[:6]
-        p = build_city(s, DATA[s], nb, coords)
-        pages.append(p)
-        CITY_INDEX.setdefault(DATA[s]["st"], []).append((DATA[s]["short"], p["path"]))
+        CITY_INDEX.setdefault(DATA[s]["st"], []).append((DATA[s]["short"], CITY_PATH[s]))
+        if CITY_PATH[s] in skip:        # upgraded city: hand-written page in src/content/locations/
+            continue
+        pages.append(build_city(s, DATA[s], nb, coords))
     return pages

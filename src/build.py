@@ -255,8 +255,12 @@ def page_schema(page, faqs):
                   "serviceType": "Heating, ventilation and air conditioning service", "provider": {"@id": BIZ_ID},
                   "areaServed": area, "url": pid,
                   "availableChannel": {"@type": "ServiceChannel", "serviceUrl": BASE + "/contact/"}})
+        if loc.get("geo"):
+            area["geo"] = {"@type": "GeoCoordinates", "latitude": loc["geo"][0], "longitude": loc["geo"][1]}
         wp["about"] = [{"@id": pid + "#service"}, HVAC_ENTITY]
-        wp["mentions"] = [area]
+        wp["mentions"] = [area] + page.get("mentions", [])
+        if page.get("image"):
+            wp["primaryImageOfPage"] = {"@type": "ImageObject", "url": BASE + f"/assets/img/{page['image']}-1280.webp"}
     if page.get("citations"):
         wp["citation"] = [{"@type": "CreativeWork", "name": n, "url": u} for n, u in page["citations"]]
     g.append(wp)
@@ -376,7 +380,7 @@ import sys as _sys
 _sys.path.insert(0, str(SRC))
 import gen_states
 from gen_cities import city_pages, CITY_INDEX
-CITY_PAGES = city_pages(STATES, SERVICES, {ab: d["region"] for ab, d in gen_states.DETAIL.items()})
+CITY_PAGES = city_pages(STATES, SERVICES, {ab: d["region"] for ab, d in gen_states.DETAIL.items()}, skip={p["path"] for p in PAGES})
 gen_states.CITY_LINKS.update(CITY_INDEX)
 PAGES += gen_states.state_pages(STATES, SERVICES) + CITY_PAGES
 LIVE = {p["path"] for p in PAGES}
