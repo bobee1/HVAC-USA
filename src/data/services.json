@@ -204,7 +204,7 @@
   "name": "Whole House Air Purifier",
   "desc": "Ducted filtration and air cleaners, from high-MERV media filters to HEPA bypass systems, for cleaner air.",
   "icon": "air",
-  "live": false,
+  "live": true,
   "cat": "air"
  },
  {

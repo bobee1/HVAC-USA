@@ -87,7 +87,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Whole House Dehumidifier page — done 2026-12-06 (~1627 words)
 - Whole House Humidifier page — done 2026-12-06 (~1640 words)
 - UV Light for HVAC page — done 2026-12-06 (~1933 words)
-- Next: Whole House Air Purifier
+- Whole House Air Purifier page — done 2026-12-06 (~1856 words)
+- Next: Duct Sealing
 
 ## Coming next
 
