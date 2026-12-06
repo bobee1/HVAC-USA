@@ -85,7 +85,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Attic Fan Installation page — done 2026-12-06 (~1611 words)
 - Furnace Tune-Up page — done 2026-12-06 (~1622 words)
 - Whole House Dehumidifier page — done 2026-12-06 (~1627 words)
-- Next: Whole House Humidifier
+- Whole House Humidifier page — done 2026-12-06 (~1640 words)
+- Next: UV Light for HVAC
 
 ## Coming next
 

@@ -188,7 +188,7 @@
   "name": "Whole House Humidifier",
   "desc": "Bypass, fan-powered and steam humidifiers that add moisture to dry winter air through your ductwork.",
   "icon": "air",
-  "live": false,
+  "live": true,
   "cat": "air"
  },
  {
