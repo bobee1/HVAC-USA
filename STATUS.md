@@ -29,7 +29,8 @@ Nationwide HVAC website covering HVAC and all its sub-services, in every US stat
 Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SERP, competitor pages, checked local facts (permits, utility rebates, climate, events), a city photo, and hand-written copy in `src/content/locations/{state}/{city}.html`. Research notes go in `research/cities/`.
 - Done: **Houston** (2,588 words vs competitors ≈1,000–2,300), **Phoenix** (2,636 vs ≈650–1,200), **Los Angeles** (2,225 vs ≈1,100–1,250), **Dallas** (2,125 vs ≈966–1,405).
 - San Antonio, TX — done 2026-12-06 (~2,336 words)
-- Next: New York, Chicago, then the rest by demand.
+- New York City, NY — done 2026-12-06 (~2,550 words)
+- Next: Chicago, then the rest by demand.
 
 ## Coming next
 
