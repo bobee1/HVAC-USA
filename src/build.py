@@ -87,15 +87,48 @@ def img(name, alt, eager=False, cls="ph", sizes="(max-width: 760px) 100vw, 640px
             f'srcset="/assets/img/{name}-640.webp 640w, /assets/img/{name}-1280.webp 1280w" sizes="{sizes}" '
             f'width="{w}" height="{h}" alt="{html.escape(alt)}" {load}>')
 
-def services_grid(link=True):
+CATS = [("cooling", "Cooling", "/services/cooling/"), ("heating", "Heating", "/services/heating/"),
+        ("system", "Repair, replacement and maintenance", None), ("air", "Indoor air quality and controls", "/services/air-quality/"),
+        ("duct", "Ductwork and ventilation", "/services/ductwork-ventilation/"), ("commercial", "Commercial HVAC", "/services/commercial/")]
+CAT_BY = {c[0]: c for c in CATS}
+
+def svc_card(s, link=True, h="h3"):
+    href = svc_url(s)
+    inner = f'{icon(s["icon"])}<{h}>{s["name"]}</{h}><p>{s["desc"]}</p>'
+    if link and href in LIVE:
+        return f'<a class="card card-link" href="{href}">{inner}</a>'
+    return f'<div class="card">{inner}</div>'
+
+def services_grid(link=True, cat=None):
+    if cat:
+        return '<div class="grid grid-3">' + "".join(svc_card(s, link) for s in SERVICES if s["cat"] == cat) + "</div>"
+    out = ['<div class="svc-groups">']
+    for key, label, hub in CATS:
+        items = [s for s in SERVICES if s["cat"] == key]
+        if not items:
+            continue
+        title = f'<a href="{hub}">{label}</a>' if hub and hub in LIVE else label
+        out.append(f'<h3 class="grp-h">{title}</h3><div class="grid grid-3">' + "".join(svc_card(s, link, "h4") for s in items) + "</div>")
+    out.append("</div><!--/svc-groups-->")
+    return "".join(out)
+
+CAT_INFO = {
+    "cooling": ("snow", "AC repair, installation and tune-ups, ductless mini splits and swamp coolers."),
+    "heating": ("flame", "Furnaces, heat pumps, boilers, radiant floors and geothermal systems."),
+    "system": ("wrench", "Whole-system repair, replacement, maintenance and emergency service."),
+    "air": ("air", "Air purifiers, UV lights, humidifiers, dehumidifiers, thermostats and zoning."),
+    "duct": ("duct", "Duct cleaning, sealing and replacement, ERV and HRV ventilation and attic fans."),
+    "commercial": ("building", "Rooftop units, maintenance plans and service for offices, shops and restaurants."),
+}
+
+def category_grid():
     cards = []
-    for s in SERVICES:
-        href = svc_url(s)
-        inner = f'{icon(s["icon"])}<h3>{s["name"]}</h3><p>{s["desc"]}</p>'
-        if link and href in LIVE:
-            cards.append(f'<a class="card card-link" href="{href}">{inner}</a>')
-        else:
-            cards.append(f'<div class="card">{inner}</div>')
+    for key, label, hub in CATS:
+        ic, desc = CAT_INFO[key]
+        n = sum(1 for s in SERVICES if s["cat"] == key)
+        href = hub if hub and hub in LIVE else ("/services/" if "/services/" in LIVE else None)
+        inner = f'{icon(ic)}<h3>{label}</h3><p>{desc}</p>'
+        cards.append(f'<a class="card card-link" href="{href}">{inner}</a>' if href else f'<div class="card">{inner}</div>')
     return '<div class="grid grid-3">' + "".join(cards) + "</div>"
 
 def states_grid(group=None):
@@ -142,6 +175,10 @@ def service_auto(page):
     if page.get("citations"):
         lis = "".join(f'<li><a href="{u}" rel="noopener">{html.escape(n)}</a></li>' for n, u in page["citations"])
         out.append(f'<h2>Sources</h2><ul class="sources">{lis}</ul>')
+    sv = next(x for x in SERVICES if x["slug"] == svc)
+    hub = CAT_BY[sv["cat"]]
+    if hub[2] and hub[2] in LIVE:
+        out.append(f'<p>More in <a href="{hub[2]}">{hub[1].lower()} services</a>.</p>')
     out.append(f'<p class="note">Last reviewed {SITE["updated_human"]}. This guide is general information, not professional advice. See our <a href="/editorial-policy/">editorial policy</a>.</p></div>')
     rel = [x for x in SERVICES if x["slug"] in page.get("related", [])]
     cards = "".join((f'<a class="card card-link" href="{svc_url(x)}">' if svc_url(x) in LIVE else '<div class="card">') +
@@ -151,7 +188,9 @@ def service_auto(page):
     return "".join(out)
 
 def expand(body, page):
+    body = re.sub(r"\{\{SERVICES_GRID:(\w+)\}\}", lambda m: services_grid(cat=m.group(1)), body)
     body = body.replace("{{SERVICES_GRID}}", services_grid())
+    body = body.replace("{{CATEGORY_GRID}}", category_grid())
     body = body.replace("{{STATES_BY_DEMAND}}", states_by_demand())
     body = body.replace("{{STATES_GRID}}", states_grid())
     if "{{CITY_GUIDES}}" in body:
@@ -231,6 +270,13 @@ def page_schema(page, faqs):
         g.append(crumbs_node(page))
     if page.get("schema_type") == "CollectionPage" and page.get("collection") == "services":
         wp["hasPart"] = [{"@type": "Service", "name": s["name"], **({"url": url(svc_url(s))} if svc_url(s) in LIVE else {})} for s in SERVICES]
+    if page.get("schema_type") == "CollectionPage" and str(page.get("collection", "")).startswith("cat:"):
+        ck = page["collection"][4:]
+        wp["hasPart"] = [{"@type": "Service", "name": s["name"], **({"url": url(svc_url(s))} if svc_url(s) in LIVE else {})} for s in SERVICES if s["cat"] == ck]
+        if page.get("about_entity"):
+            wp["about"] = [HVAC_ENTITY, page["about_entity"]]
+        if page.get("mentions"):
+            wp["mentions"] = page["mentions"]
     if page.get("schema_type") == "CollectionPage" and page.get("collection") == "states":
         wp["about"] = [HVAC_ENTITY, {"@type": "Country", "name": "United States", "sameAs": "https://en.wikipedia.org/wiki/United_States"}]
     if page.get("service"):
@@ -279,8 +325,12 @@ def extract_faqs(body):
 
 # ---------------------------------------------------------------- layout
 def nav():
-    svc_items = "".join(
-        f'<li><a href="{svc_url(s)}">{s["name"]}</a></li>' for s in SERVICES if svc_url(s) in LIVE)
+    hubs = [(label, hub) for _, label, hub in CATS if hub and hub in LIVE]
+    if hubs:
+        svc_items = "".join(f'<li><a href="{h}">{l}</a></li>' for l, h in hubs) + '<li><a href="/services/">All HVAC services</a></li>'
+    else:
+        svc_items = "".join(
+            f'<li><a href="{svc_url(s)}">{s["name"]}</a></li>' for s in SERVICES if svc_url(s) in LIVE)
     svc_items = svc_items or ""
     return f'''<header class="hdr"><div class="wrap hdr-in">
 <a class="brand" href="/" aria-label="{BRAND} home">{LOGO}<span>{BRAND}</span></a>

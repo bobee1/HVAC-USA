@@ -150,7 +150,7 @@ check("3+ in-text inbound links per money page", not low, ", ".join(f"{x}={intex
 def shingles(path):
     src=(OUT/path.strip("/")/"index.html").read_text()
     m=re.search(r'<main id="main">(.*)</main>',src,re.S).group(1)
-    m=re.sub(r'<div class="grid grid-3">.*?</div>\s*</div>','',m,flags=re.S); m=re.sub(r'<ul class="pills">.*?</ul>','',m,flags=re.S)
+    m=re.sub(r'<div class="svc-groups">.*?<!--/svc-groups-->','',m,flags=re.S); m=re.sub(r'<div class="grid grid-3">.*?</div>\s*</div>','',m,flags=re.S); m=re.sub(r'<ul class="pills">.*?</ul>','',m,flags=re.S)
     w=[x.lower() for x in words(re.sub(r"<[^>]+>"," ",m))]
     return set(tuple(w[i:i+5]) for i in range(len(w)-4))
 locs=[x for x in pages if re.fullmatch(r"/locations/[^/]+/([^/]+/)?",x)]

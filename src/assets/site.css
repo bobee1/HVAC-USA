@@ -65,7 +65,9 @@ th{background:var(--soft);color:var(--navy-2)}
 .grid-2{grid-template-columns:repeat(2,1fr)}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh);color:var(--ink)}
 .card .ic{color:var(--orange);width:28px;height:28px}
-.card h3{margin:.5em 0 .3em}
+.card h3,.card h4{margin:.5em 0 .3em;font-size:1.1rem}
+.grp-h{margin:28px 0 12px}
+.grp-h a{text-decoration:none}
 .card p{margin:0;color:var(--muted);font-size:.95rem}
 .card-link{text-decoration:none;transition:border-color .15s,transform .15s}
 .card-link:hover{border-color:var(--blue);transform:translateY(-2px);color:var(--ink)}
@@ -146,3 +148,4 @@ th{background:var(--soft);color:var(--navy-2)}
  .band-in .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.grid + p{margin-top:18px}

@@ -1,0 +1,21 @@
+# Service expansion — Semrush (US db, built-in browser), 2026-12-06
+
+| Planned page | Target keyword | Vol | KD | Supporting terms |
+|---|---|---|---|---|
+| /services/ac-maintenance/ | ac maintenance | 40.5K | 29 | ac tune up 18.1K/20, ac maintenance near me 8.1K/28 |
+| /services/attic-fan-installation/ | attic fan installation | 33.1K | 34 | near me 14.8K/30, cost 1.0K/21 |
+| /services/furnace-tune-up/ | furnace tune up | 27.1K | 35 | near me 12.1K/16, cost 1.9K/7 |
+| /services/whole-house-dehumidifier/ | whole house dehumidifier installation | 4.4K | 20 | whole house dehumidifier 14.8K/24 |
+| /services/whole-house-humidifier/ | whole house humidifier installation | 5.4K | 29 | whole house humidifier 14.8K/45 |
+| /services/boiler-installation/ | boiler installation | 9.9K | 28 | near me 1.9K/19, cost 880/26 |
+| /services/whole-house-air-purifier/ | whole house air purifier | 9.9K | 42 | |
+| /services/radiant-floor-heating/ | radiant floor heating | 5.4K | 44 | systems 2.4K/20, hydronic 1.6K/31 |
+| /services/uv-light-for-hvac/ | uv light for hvac | 5.4K | 26 | hvac uv light 2.9K/26 |
+| /services/duct-sealing/ | duct sealing | 4.4K | 25 | aeroseal duct sealing 2.4K/32 |
+| /services/geothermal-heat-pump-installation/ | geothermal heat pump installation | 3.6K | 44 | installer 880/17 |
+| /services/ductwork-replacement/ | ductwork replacement | 1.9K | 35 | cost to replace ductwork 720/19 |
+| /services/swamp-cooler-repair/ | swamp cooler repair | 1.9K | 7 | near me 390/7 |
+| /services/hvac-zoning-system/ | hvac zoning system | 1.9K | 26 | hvac zoning 720/9 |
+| /services/erv-hrv-installation/ | erv installation | 1.6K | 38 | erv installer 2.4K/16 |
+
+Hubs: /services/cooling/, /services/heating/, /services/air-quality/, /services/ductwork-ventilation/, /services/commercial/.
