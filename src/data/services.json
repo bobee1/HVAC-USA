@@ -132,7 +132,7 @@
   "name": "AC Maintenance",
   "desc": "Seasonal AC tune-ups: coil cleaning, refrigerant and electrical checks, drain flushing and airflow testing.",
   "icon": "snow",
-  "live": false,
+  "live": true,
   "cat": "cooling"
  },
  {
