@@ -148,7 +148,7 @@
   "name": "Furnace Tune-Up",
   "desc": "Yearly furnace safety and efficiency checks: burners, ignition, heat exchanger, venting and carbon monoxide.",
   "icon": "flame",
-  "live": false,
+  "live": true,
   "cat": "heating"
  },
  {

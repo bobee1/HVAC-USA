@@ -83,7 +83,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - 5 category hubs live: cooling, heating, air quality, ductwork & ventilation, commercial.
 - AC Maintenance page — done 2026-12-06 (~1708 words)
 - Attic Fan Installation page — done 2026-12-06 (~1611 words)
-- Next: Furnace Tune-Up
+- Furnace Tune-Up page — done 2026-12-06 (~1622 words)
+- Next: Whole House Dehumidifier
 
 ## Coming next
 
