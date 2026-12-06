@@ -60,8 +60,9 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Sacramento, CA — done 2026-12-06 (~2049 words)
 - Atlanta, GA — done 2026-12-06 (~2119 words)
 - Kansas City, MO — done 2026-12-06 (~2047 words)
-- Next: Mesa, then continue the queue below without pausing (owner instruction 2026-12-06).
-- Upgrade queue (population order; tick when done): ✓Chicago IL, ✓Philadelphia PA, ✓San Diego CA, ✓Fort Worth TX, ✓Jacksonville FL, ✓Austin TX, ✓San Jose CA, ✓Charlotte NC, ✓Columbus OH, ✓Indianapolis IN, ✓San Francisco CA, ✓Seattle WA, ✓Denver CO, ✓Nashville TN, ✓Oklahoma City OK, ✓El Paso TX, ✓Las Vegas NV, ✓Boston MA, ✓Detroit MI, ✓Louisville KY, ✓Portland OR, ✓Memphis TN, ✓Baltimore MD, ✓Milwaukee WI, ✓Albuquerque NM, ✓Fresno CA, ✓Tucson AZ, ✓Sacramento CA, ✓Atlanta GA, ✓Kansas City MO, Mesa AZ, Raleigh NC, Colorado Springs CO, Miami FL, Omaha NE, Virginia Beach VA, Long Beach CA, Oakland CA, Minneapolis MN, Bakersfield CA, Tulsa OK, Tampa FL, Aurora CO, Arlington TX
+- Mesa, AZ — done 2026-12-06 (~2225 words)
+- Next: Raleigh, then continue the queue below without pausing (owner instruction 2026-12-06).
+- Upgrade queue (population order; tick when done): ✓Chicago IL, ✓Philadelphia PA, ✓San Diego CA, ✓Fort Worth TX, ✓Jacksonville FL, ✓Austin TX, ✓San Jose CA, ✓Charlotte NC, ✓Columbus OH, ✓Indianapolis IN, ✓San Francisco CA, ✓Seattle WA, ✓Denver CO, ✓Nashville TN, ✓Oklahoma City OK, ✓El Paso TX, ✓Las Vegas NV, ✓Boston MA, ✓Detroit MI, ✓Louisville KY, ✓Portland OR, ✓Memphis TN, ✓Baltimore MD, ✓Milwaukee WI, ✓Albuquerque NM, ✓Fresno CA, ✓Tucson AZ, ✓Sacramento CA, ✓Atlanta GA, ✓Kansas City MO, ✓Mesa AZ, Raleigh NC, Colorado Springs CO, Miami FL, Omaha NE, Virginia Beach VA, Long Beach CA, Oakland CA, Minneapolis MN, Bakersfield CA, Tulsa OK, Tampa FL, Aurora CO, Arlington TX
 - Per-city method: Semrush Keyword Magic (built-in browser) for ac/hvac/furnace/heat terms → SERP via Keyword Overview → read top competitor page → verify local facts (utility rebates, city permits/licensing, climate records, storms) → Pexels photo → WebP → hand-written page in src/content/locations/<state>/<city>.html → build + audit 0 failed → screenshots → RECORD-REGISTER + STATUS → commit + push.
 
 ## Coming next
