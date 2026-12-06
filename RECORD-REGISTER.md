@@ -94,4 +94,5 @@ Status values: **Done** · **In progress** · **Planned** · **Blocked (needs ow
 | 87 | 2026-12-06 | 4 Upgrade | Colorado Springs, CO rebuilt by hand: -27°F/101°F records, altitude setup, PPRBD permits and licensing, Colorado Springs Utilities rebates up to $3,000; ~2142 words, Pexels photo | Done | research/cities/colorado-springs-co.md | Audit 0 failed |
 | 88 | 2026-12-06 | 4 Upgrade | Miami, FL rebuilt by hand: 100°F tie in 2026, 46-day heat index streak, HVHZ tie-downs, Miami-Dade change-out permits, county AC licenses, FPL $200 rebate; ~2180 words, Pexels photo | Done | research/cities/miami-fl.md | Audit 0 failed |
 | 89 | 2026-12-06 | 4 Upgrade | Omaha, NE rebuilt by hand: 114°F 1936 record and deep cold, City of Omaha mechanical permit fees, ACAD licensing, OPPD HVAC Smart rebates and Rate 115; ~2117 words, Pexels photo | Done | research/cities/omaha-ne.md | Audit 0 failed |
-| 90 | — | 4 Upgrade | Next: Virginia Beach, then continue queue | Planned | | One city per pass |
+| 90 | 2026-12-06 | 4 Upgrade | Virginia Beach, VA rebuilt by hand: Norfolk heat records, salt air and hurricanes, VB mechanical permits, DPOR class/specialty licensing, Dominion and Virginia HEAR; ~2107 words, Pexels photo | Done | research/cities/virginia-beach-va.md | Audit 0 failed |
+| 91 | — | 4 Upgrade | Next: Long Beach, then continue queue | Planned | | One city per pass |
