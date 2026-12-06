@@ -180,7 +180,7 @@
   "name": "Whole House Dehumidifier",
   "desc": "Ducted dehumidifiers that hold indoor humidity in a healthy range in humid climates, basements and tight homes.",
   "icon": "air",
-  "live": false,
+  "live": true,
   "cat": "air"
  },
  {
