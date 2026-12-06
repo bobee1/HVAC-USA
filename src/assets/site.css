@@ -99,7 +99,7 @@ th{background:var(--soft);color:var(--navy-2)}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 0;margin:0;font-size:.9rem;color:var(--muted)}
 .crumbs li{margin:0}
 .crumbs li+li::before{content:"/";margin-right:6px;color:#9aa8b5}
-.page-head{padding:18px 0 6px}
+.page-head{padding-top:18px;padding-bottom:6px}
 .doc-line{font-size:.9rem;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px}
 .legal h2{font-size:1.35rem}
 .note{font-size:.9rem;color:var(--muted)}
