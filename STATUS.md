@@ -74,7 +74,7 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Tampa, FL — done 2026-12-06 (~2056 words)
 - Aurora, CO — done 2026-12-06 (~2072 words)
 - Arlington, TX — done 2026-12-06 (~2036 words)
-- Next: 50-city target reached — Phase 5: glossary and blog, then continue the queue below without pausing (owner instruction 2026-12-06).
+- Next: the 50-city target is reached (all 50 pages in the queue below are done). Waiting on the owner to choose: Phase 4 batch 2 (cities 52–150) or Phase 5 (glossary and blog).
 - Upgrade queue (population order; tick when done): ✓Chicago IL, ✓Philadelphia PA, ✓San Diego CA, ✓Fort Worth TX, ✓Jacksonville FL, ✓Austin TX, ✓San Jose CA, ✓Charlotte NC, ✓Columbus OH, ✓Indianapolis IN, ✓San Francisco CA, ✓Seattle WA, ✓Denver CO, ✓Nashville TN, ✓Oklahoma City OK, ✓El Paso TX, ✓Las Vegas NV, ✓Boston MA, ✓Detroit MI, ✓Louisville KY, ✓Portland OR, ✓Memphis TN, ✓Baltimore MD, ✓Milwaukee WI, ✓Albuquerque NM, ✓Fresno CA, ✓Tucson AZ, ✓Sacramento CA, ✓Atlanta GA, ✓Kansas City MO, ✓Mesa AZ, ✓Raleigh NC, ✓Colorado Springs CO, ✓Miami FL, ✓Omaha NE, ✓Virginia Beach VA, ✓Long Beach CA, ✓Oakland CA, ✓Minneapolis MN, ✓Bakersfield CA, ✓Tulsa OK, ✓Tampa FL, ✓Aurora CO, ✓Arlington TX
 - Per-city method: Semrush Keyword Magic (built-in browser) for ac/hvac/furnace/heat terms → SERP via Keyword Overview → read top competitor page → verify local facts (utility rebates, city permits/licensing, climate records, storms) → Pexels photo → WebP → hand-written page in src/content/locations/<state>/<city>.html → build + audit 0 failed → screenshots → RECORD-REGISTER + STATUS → commit + push.
 
