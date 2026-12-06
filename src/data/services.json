@@ -244,7 +244,7 @@
   "name": "Attic Fan Installation",
   "desc": "Powered, solar and whole-house fans to vent attic heat, with notes on when they help and when they backfire.",
   "icon": "air",
-  "live": false,
+  "live": true,
   "cat": "duct"
  }
 ]
