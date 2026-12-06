@@ -73,4 +73,5 @@ Status values: **Done** · **In progress** · **Planned** · **Blocked (needs ow
 | 66 | 2026-12-06 | 4 Upgrade | Seattle, WA rebuilt by hand: heat pump/oil-conversion page, SDCI furnace and refrigeration permits, Clean Heat and City Light rebates, 2021 108°F record; ~2402 words, Pexels photo | Done | research/cities/seattle-wa.md | Audit 0 failed |
 | 67 | 2026-12-06 | 4 Upgrade | Denver, CO rebuilt by hand: altitude, hail and heat-pump page, CPD homeowner permits/exams, Power Ahead Colorado and Xcel rebates, NWS 105°F/-29°F records; ~2190 words, Pexels photo | Done | research/cities/denver-co.md | Audit 0 failed |
 | 68 | 2026-12-06 | 4 Upgrade | Nashville, TN rebuilt by hand: heat pump and humidity page, Metro Codes permits and Master Mechanical/HVAC&R licenses, TVA EnergyRight rebate table, 109°F/-17°F records; ~2122 words, Pexels photo | Done | research/cities/nashville-tn.md | Audit 0 failed |
-| 69 | — | 4 Upgrade | Next: Oklahoma City, then continue queue | Planned | | One city per pass |
+| 69 | 2026-12-06 | 4 Upgrade | Oklahoma City, OK rebuilt by hand: AC repair page (KD 6 target), hail and Feb 2021 freeze, City contractor-only permits, CIB licenses, ONG rebate table; ~2117 words, Pexels photo | Done | research/cities/oklahoma-city-ok.md | Audit 0 failed |
+| 70 | — | 4 Upgrade | Next: El Paso, then continue queue | Planned | | One city per pass |
