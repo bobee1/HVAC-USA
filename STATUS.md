@@ -90,7 +90,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Whole House Air Purifier page — done 2026-12-06 (~1856 words)
 - Duct Sealing page — done 2026-12-06 (~1780 words)
 - Ductwork Replacement page — done 2026-12-06 (~1806 words)
-- Next: HVAC Zoning System
+- HVAC Zoning System page — done 2026-12-06 (~1820 words)
+- Next: ERV/HRV Installation
 
 ## Coming next
 

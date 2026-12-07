@@ -212,7 +212,7 @@
   "name": "HVAC Zoning System",
   "desc": "Dampers and thermostats that split one system into zones, so upstairs, downstairs or rooms get their own settings.",
   "icon": "thermo",
-  "live": false,
+  "live": true,
   "cat": "air"
  },
  {
