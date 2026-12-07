@@ -164,7 +164,7 @@
   "name": "Radiant Floor Heating",
   "desc": "Hydronic and electric radiant floor systems for new builds, remodels and additions, plus repair of existing loops.",
   "icon": "boiler",
-  "live": false,
+  "live": true,
   "cat": "heating"
  },
  {
