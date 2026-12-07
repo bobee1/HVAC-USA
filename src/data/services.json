@@ -228,7 +228,7 @@
   "name": "Duct Sealing",
   "desc": "Sealing leaky ducts with mastic, foil tape or aerosol sealant to cut energy waste and improve airflow.",
   "icon": "duct",
-  "live": false,
+  "live": true,
   "cat": "duct"
  },
  {

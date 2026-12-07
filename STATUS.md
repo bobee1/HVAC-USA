@@ -88,7 +88,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Whole House Humidifier page — done 2026-12-06 (~1640 words)
 - UV Light for HVAC page — done 2026-12-06 (~1933 words)
 - Whole House Air Purifier page — done 2026-12-06 (~1856 words)
-- Next: Duct Sealing
+- Duct Sealing page — done 2026-12-06 (~1780 words)
+- Next: Ductwork Replacement
 
 ## Coming next
 
