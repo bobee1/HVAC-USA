@@ -92,7 +92,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Ductwork Replacement page — done 2026-12-06 (~1806 words)
 - HVAC Zoning System page — done 2026-12-06 (~1820 words)
 - ERV/HRV Installation page — done 2026-12-06 (~1738 words)
-- Next: Boiler Installation
+- Boiler Installation page — done 2026-12-06 (~1684 words)
+- Next: Radiant Floor Heating
 
 ## Coming next
 

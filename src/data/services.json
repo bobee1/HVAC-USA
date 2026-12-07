@@ -156,7 +156,7 @@
   "name": "Boiler Installation",
   "desc": "New gas, oil and electric boilers sized for your radiators or radiant loops, with proper venting and piping.",
   "icon": "boiler",
-  "live": false,
+  "live": true,
   "cat": "heating"
  },
  {
