@@ -220,7 +220,7 @@
   "name": "Ductwork Replacement",
   "desc": "Repair or replacement of leaking, crushed, undersized or damaged ducts, sized with a proper Manual D design.",
   "icon": "duct",
-  "live": false,
+  "live": true,
   "cat": "duct"
  },
  {

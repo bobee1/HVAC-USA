@@ -89,7 +89,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - UV Light for HVAC page — done 2026-12-06 (~1933 words)
 - Whole House Air Purifier page — done 2026-12-06 (~1856 words)
 - Duct Sealing page — done 2026-12-06 (~1780 words)
-- Next: Ductwork Replacement
+- Ductwork Replacement page — done 2026-12-06 (~1806 words)
+- Next: HVAC Zoning System
 
 ## Coming next
 
