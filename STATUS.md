@@ -105,7 +105,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Rooftop HVAC Units page — done 2026-12-06 (~1598 words)
 - Step 3 done 2026-12-06: 7 commercial pages (refrigeration, maintenance, VRF, walk-in, make-up air, chiller, RTU).
 - Step 4 done 2026-12-06: folded sub-services into existing pages as sourced sections: window/through-wall AC (ac-repair), CO alarms + bath/kitchen exhaust fans (indoor-air-quality), unit/infrared heaters + building automation/VFDs (commercial-hvac), home energy audit/blower door (hvac-replacement), ice machines (commercial-refrigeration-repair). Already covered elsewhere: refrigerant leaks, heat exchangers, igniters/flame sensors, venting, condensate drains, capacitors/blower motors, static pressure, duct insulation, mold.
-- Next: Step 5, city + service pages
+- Furnace repair Denver (/locations/colorado/denver/furnace-repair/) page — done 2026-12-06 (~2288 words)
+- Next: Furnace repair Chicago
 
 ## Coming next
 

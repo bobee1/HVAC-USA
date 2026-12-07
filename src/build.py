@@ -297,8 +297,9 @@ def page_schema(page, faqs):
         g.append(business_node())
         area = {"@type": loc["type"], "name": loc["name"], "sameAs": loc["wiki"],
                 "containedInPlace": {"@type": "Country", "name": "United States"}}
-        g.append({"@type": "Service", "@id": pid + "#service", "name": f"HVAC services in {loc['name']}",
-                  "serviceType": "Heating, ventilation and air conditioning service", "provider": {"@id": BIZ_ID},
+        cs = next((x for x in SERVICES if x["slug"] == page.get("city_service")), None)
+        g.append({"@type": "Service", "@id": pid + "#service", "name": f"{cs['name']} in {loc['name']}" if cs else f"HVAC services in {loc['name']}",
+                  "serviceType": page.get("service_type", cs["name"]) if cs else "Heating, ventilation and air conditioning service", "provider": {"@id": BIZ_ID},
                   "areaServed": area, "url": pid,
                   "availableChannel": {"@type": "ServiceChannel", "serviceUrl": BASE + "/contact/"}})
         if loc.get("geo"):

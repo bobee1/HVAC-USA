@@ -30,3 +30,16 @@ Hubs: /services/cooling/, /services/heating/, /services/air-quality/, /services/
 | /services/make-up-air-unit/ | make up air unit | 1.6K | 18 | for kitchen hood 320/12 |
 | /services/chiller-repair/ | chiller repair | 1.3K | 3 | industrial chiller repair 480/3 |
 | /services/rooftop-hvac-unit/ | rooftop hvac unit | 1.0K | 29 | commercial rooftop hvac units 1.0K/33; rooftop ac unit 1.3K/12 |
+
+## Step 5 — city + service pages (Semrush US, built-in browser, 2026-12-06)
+| Keyword | Vol | KD | Variants | Existing city page |
+|---|---|---|---|---|
+| furnace repair denver | 1.6K | 14 | denver co 590/17; denver furnace repair 320/12 | /locations/colorado/denver/ |
+| furnace repair chicago | 1.3K | 25 | in chicago 480/28; chicago furnace repair 390/38 | /locations/illinois/chicago/ |
+| furnace repair minneapolis | 1.0K | 11 | minneapolis mn 170/14 | /locations/minnesota/minneapolis/ |
+| hvac repair chicago | 1.0K | 48 | chicago hvac repair 590/47; emergency 390/19 | (too hard for now) |
+| boiler repair chicago | 720 | 17 | residential 390/9; in chicago 140/11 | /locations/illinois/chicago/ |
+| furnace repair houston | 720 | 33 | houston tx 260/39 | /locations/texas/houston/ |
+
+Pilot order (volume vs KD): furnace repair Denver → furnace repair Chicago → furnace repair Minneapolis → boiler repair Chicago.
+URL pattern: /locations/<state>/<city>/<service>/ . Each page must be new content (no paragraph copied from the city or service page).
