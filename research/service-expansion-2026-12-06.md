@@ -25,7 +25,7 @@ Hubs: /services/cooling/, /services/heating/, /services/air-quality/, /services/
 |---|---|---|---|---|
 | /services/commercial-refrigeration-repair/ | commercial refrigeration repair | 8.1K | 8 | near me 4.4K/30; commercial refrigerator repair 1.6K/9 |
 | /services/commercial-hvac-maintenance/ | commercial hvac maintenance | 4.4K | 10 | preventative maintenance 1.3K/17 |
-| /services/walk-in-cooler-repair/ | walk in cooler repair | 2.4K | 3 | near me 1.3K/3 |
+| /services/walk-in-cooler-repair/ | walk-in cooler repair (audit needs hyphen; "walk in cooler repair" 2.4K/3) | 320 | 1 | near me 1.3K/3 |
 | /services/vrf-system/ | vrf system | 3.6K | 28 | vrf system hvac 1.0K/24 |
 | /services/make-up-air-unit/ | make up air unit | 1.6K | 18 | for kitchen hood 320/12 |
 | /services/chiller-repair/ | chiller repair | 1.3K | 3 | industrial chiller repair 480/3 |

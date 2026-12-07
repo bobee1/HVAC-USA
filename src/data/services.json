@@ -268,7 +268,7 @@
   "name": "Walk-In Cooler Repair",
   "desc": "Repair for walk-in coolers and freezers: compressors, evaporator fans, defrost, door gaskets and temperature alarms.",
   "icon": "snow",
-  "live": false,
+  "live": true,
   "cat": "commercial"
  },
  {
