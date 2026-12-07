@@ -140,7 +140,7 @@
   "name": "Swamp Cooler Repair",
   "desc": "Repair and seasonal start-up for evaporative coolers: pumps, pads, motors, belts, float valves and water lines.",
   "icon": "air",
-  "live": false,
+  "live": true,
   "cat": "cooling"
  },
  {
