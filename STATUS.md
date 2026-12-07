@@ -96,7 +96,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Radiant Floor Heating page — done 2026-12-06 (~1686 words)
 - Geothermal Heat Pump Installation page — done 2026-12-06 (~1785 words)
 - Swamp Cooler Repair page — done 2026-12-06 (~1739 words)
-- Next: All 15 service pages done; next steps 3-5 await approval
+- Commercial Refrigeration Repair page — done 2026-12-06 (~1696 words)
+- Next: Commercial HVAC Maintenance
 
 ## Coming next
 

@@ -246,5 +246,61 @@
   "icon": "air",
   "live": true,
   "cat": "duct"
+ },
+ {
+  "slug": "commercial-refrigeration-repair",
+  "name": "Commercial Refrigeration Repair",
+  "desc": "Repair for reach-in and walk-in coolers, freezers, display cases and ice machines in restaurants and stores.",
+  "icon": "snow",
+  "live": true,
+  "cat": "commercial"
+ },
+ {
+  "slug": "commercial-hvac-maintenance",
+  "name": "Commercial HVAC Maintenance",
+  "desc": "Planned maintenance for rooftop units, split systems and controls in offices, shops and restaurants.",
+  "icon": "wrench",
+  "live": false,
+  "cat": "commercial"
+ },
+ {
+  "slug": "walk-in-cooler-repair",
+  "name": "Walk-In Cooler Repair",
+  "desc": "Repair for walk-in coolers and freezers: compressors, evaporator fans, defrost, door gaskets and temperature alarms.",
+  "icon": "snow",
+  "live": false,
+  "cat": "commercial"
+ },
+ {
+  "slug": "rooftop-hvac-unit",
+  "name": "Rooftop HVAC Units",
+  "desc": "Repair, replacement and upkeep of packaged rooftop units (RTUs) for commercial buildings.",
+  "icon": "building",
+  "live": false,
+  "cat": "commercial"
+ },
+ {
+  "slug": "vrf-system",
+  "name": "VRF Systems",
+  "desc": "Variable refrigerant flow (VRF/VRV) systems for offices, schools and multifamily buildings.",
+  "icon": "building",
+  "live": false,
+  "cat": "commercial"
+ },
+ {
+  "slug": "chiller-repair",
+  "name": "Chiller Repair",
+  "desc": "Repair and maintenance for air-cooled and water-cooled chillers and cooling towers.",
+  "icon": "snow",
+  "live": false,
+  "cat": "commercial"
+ },
+ {
+  "slug": "make-up-air-unit",
+  "name": "Make-Up Air Units",
+  "desc": "Make-up air units that replace air removed by commercial kitchen hoods and exhaust fans.",
+  "icon": "air",
+  "live": false,
+  "cat": "commercial"
  }
 ]

@@ -19,3 +19,14 @@
 | /services/erv-hrv-installation/ | erv installation | 1.6K | 38 | erv installer 2.4K/16 |
 
 Hubs: /services/cooling/, /services/heating/, /services/air-quality/, /services/ductwork-ventilation/, /services/commercial/.
+
+## Step 3 — commercial sub-pages (Semrush US, built-in browser, 2026-12-06)
+| Path | Keyword | Vol | KD | Notes |
+|---|---|---|---|---|
+| /services/commercial-refrigeration-repair/ | commercial refrigeration repair | 8.1K | 8 | near me 4.4K/30; commercial refrigerator repair 1.6K/9 |
+| /services/commercial-hvac-maintenance/ | commercial hvac maintenance | 4.4K | 10 | preventative maintenance 1.3K/17 |
+| /services/walk-in-cooler-repair/ | walk in cooler repair | 2.4K | 3 | near me 1.3K/3 |
+| /services/vrf-system/ | vrf system | 3.6K | 28 | vrf system hvac 1.0K/24 |
+| /services/make-up-air-unit/ | make up air unit | 1.6K | 18 | for kitchen hood 320/12 |
+| /services/chiller-repair/ | chiller repair | 1.3K | 3 | industrial chiller repair 480/3 |
+| /services/rooftop-hvac-unit/ | rooftop hvac unit | 1.0K | 29 | commercial rooftop hvac units 1.0K/33; rooftop ac unit 1.3K/12 |
