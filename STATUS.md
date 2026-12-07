@@ -102,7 +102,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Walk-In Cooler Repair page — done 2026-12-06 (~1664 words)
 - Make-Up Air Units page — done 2026-12-06 (~1647 words)
 - Chiller Repair page — done 2026-12-06 (~1597 words)
-- Next: Rooftop HVAC Units
+- Rooftop HVAC Units page — done 2026-12-06 (~1598 words)
+- Next: Step 3 done (7 commercial pages); steps 4-5 await approval
 
 ## Coming next
 
