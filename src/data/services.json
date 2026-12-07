@@ -292,7 +292,7 @@
   "name": "Chiller Repair",
   "desc": "Repair and maintenance for air-cooled and water-cooled chillers and cooling towers.",
   "icon": "snow",
-  "live": false,
+  "live": true,
   "cat": "commercial"
  },
  {

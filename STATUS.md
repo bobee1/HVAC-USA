@@ -101,7 +101,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - VRF Systems page — done 2026-12-06 (~1617 words)
 - Walk-In Cooler Repair page — done 2026-12-06 (~1664 words)
 - Make-Up Air Units page — done 2026-12-06 (~1647 words)
-- Next: Chiller Repair
+- Chiller Repair page — done 2026-12-06 (~1597 words)
+- Next: Rooftop HVAC Units
 
 ## Coming next
 
