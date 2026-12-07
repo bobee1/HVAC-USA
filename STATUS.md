@@ -113,7 +113,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Furnace repair Colorado Springs (/locations/colorado/colorado-springs/furnace-repair/) page — done 2026-12-06 (~2002 words)
 - Boiler repair Chicago (/locations/illinois/chicago/boiler-repair/) page — done 2026-12-06 (~2001 words)
 - Furnace repair Houston (/locations/texas/houston/furnace-repair/) page — done 2026-12-06 (~2068 words)
-- Next: Furnace repair Milwaukee
+- Furnace repair Milwaukee (/locations/wisconsin/milwaukee/furnace-repair/) page — done 2026-12-06 (~2008 words)
+- Next: Furnace repair Omaha
 
 ## Coming next
 
