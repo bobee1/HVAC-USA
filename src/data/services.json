@@ -172,7 +172,7 @@
   "name": "Geothermal Heat Pump Installation",
   "desc": "Ground-source heat pumps with vertical, horizontal or pond loops for very efficient heating and cooling.",
   "icon": "pump",
-  "live": false,
+  "live": true,
   "cat": "heating"
  },
  {

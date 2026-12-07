@@ -94,7 +94,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - ERV/HRV Installation page — done 2026-12-06 (~1738 words)
 - Boiler Installation page — done 2026-12-06 (~1684 words)
 - Radiant Floor Heating page — done 2026-12-06 (~1686 words)
-- Next: Geothermal Heat Pump Installation
+- Geothermal Heat Pump Installation page — done 2026-12-06 (~1785 words)
+- Next: Swamp Cooler Repair
 
 ## Coming next
 
