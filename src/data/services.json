@@ -260,7 +260,7 @@
   "name": "Commercial HVAC Maintenance",
   "desc": "Planned maintenance for rooftop units, split systems and controls in offices, shops and restaurants.",
   "icon": "wrench",
-  "live": false,
+  "live": true,
   "cat": "commercial"
  },
  {

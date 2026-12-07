@@ -97,7 +97,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Geothermal Heat Pump Installation page — done 2026-12-06 (~1785 words)
 - Swamp Cooler Repair page — done 2026-12-06 (~1739 words)
 - Commercial Refrigeration Repair page — done 2026-12-06 (~1696 words)
-- Next: Commercial HVAC Maintenance
+- Commercial HVAC Maintenance page — done 2026-12-06 (~1663 words)
+- Next: VRF Systems
 
 ## Coming next
 
