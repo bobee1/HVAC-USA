@@ -43,3 +43,19 @@ Hubs: /services/cooling/, /services/heating/, /services/air-quality/, /services/
 
 Pilot order (volume vs KD): furnace repair Denver → furnace repair Chicago → furnace repair Minneapolis → boiler repair Chicago.
 URL pattern: /locations/<state>/<city>/<service>/ . Each page must be new content (no paragraph copied from the city or service page).
+
+### Step 5 batch to 10 pages (Semrush US, built-in browser, 2026-12-06)
+| Keyword | Vol | KD | Decision |
+|---|---|---|---|
+| furnace repair philadelphia | 1.3K | 25 | build (#3) |
+| furnace repair portland | 1.0K | 14 | build (#5) |
+| furnace repair colorado springs | 880 | 12 | build (#6) |
+| furnace repair milwaukee | 480 | 22 | build (#9) |
+| furnace repair omaha | 480 | 33 | build (#10) |
+| furnace repair indianapolis | 480 | 45 | later (KD) |
+| furnace repair kansas city | 480 | 62 | skip (KD) |
+| furnace repair columbus ohio | 320 | 30 | later |
+| furnace repair detroit | 260 | 12 | later |
+| boiler repair boston ma | 50 | 5 | skip (volume) |
+
+Build order: 1 Denver (done) → 2 furnace repair Chicago → 3 Philadelphia → 4 Minneapolis → 5 Portland → 6 Colorado Springs → 7 boiler repair Chicago → 8 furnace repair Houston → 9 Milwaukee → 10 Omaha.
