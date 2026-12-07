@@ -98,7 +98,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Swamp Cooler Repair page — done 2026-12-06 (~1739 words)
 - Commercial Refrigeration Repair page — done 2026-12-06 (~1696 words)
 - Commercial HVAC Maintenance page — done 2026-12-06 (~1663 words)
-- Next: VRF Systems
+- VRF Systems page — done 2026-12-06 (~1617 words)
+- Next: Walk-In Cooler Repair
 
 ## Coming next
 

@@ -284,7 +284,7 @@
   "name": "VRF Systems",
   "desc": "Variable refrigerant flow (VRF/VRV) systems for offices, schools and multifamily buildings.",
   "icon": "building",
-  "live": false,
+  "live": true,
   "cat": "commercial"
  },
  {
