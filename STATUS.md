@@ -109,7 +109,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Furnace repair Chicago (/locations/illinois/chicago/furnace-repair/) page — done 2026-12-06 (~2035 words)
 - Furnace repair Philadelphia (/locations/pennsylvania/philadelphia/furnace-repair/) page — done 2026-12-06 (~2023 words)
 - Furnace repair Minneapolis (/locations/minnesota/minneapolis/furnace-repair/) page — done 2026-12-06 (~2027 words)
-- Next: Furnace repair Portland
+- Furnace repair Portland (/locations/oregon/portland/furnace-repair/) page — done 2026-12-06 (~2028 words)
+- Next: Furnace repair Colorado Springs
 
 ## Coming next
 
