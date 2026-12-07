@@ -300,7 +300,7 @@
   "name": "Make-Up Air Units",
   "desc": "Make-up air units that replace air removed by commercial kitchen hoods and exhaust fans.",
   "icon": "air",
-  "live": false,
+  "live": true,
   "cat": "commercial"
  }
 ]

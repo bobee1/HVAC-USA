@@ -100,7 +100,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Commercial HVAC Maintenance page — done 2026-12-06 (~1663 words)
 - VRF Systems page — done 2026-12-06 (~1617 words)
 - Walk-In Cooler Repair page — done 2026-12-06 (~1664 words)
-- Next: Make-Up Air Units
+- Make-Up Air Units page — done 2026-12-06 (~1647 words)
+- Next: Chiller Repair
 
 ## Coming next
 
