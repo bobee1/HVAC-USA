@@ -236,7 +236,7 @@
   "name": "ERV and HRV Installation",
   "desc": "Energy and heat recovery ventilators that bring in fresh air while saving most of the heating or cooling energy.",
   "icon": "air",
-  "live": false,
+  "live": true,
   "cat": "duct"
  },
  {
