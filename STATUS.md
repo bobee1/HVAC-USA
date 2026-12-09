@@ -134,3 +134,7 @@ python3 src/audit.py   # must report 0 failed
 - Built a full taxonomy (19 groups, 136 micro-services) with Semrush US volume + KD for each target keyword: https://claude.ai/artifact/YG3ou3YnpxZMJ75JCgrrPG
 - 87 new keyword lookups logged in research/taxonomy-keywords-2026-12-09.md
 - Top gaps (no page, good volume, low KD): dryer vent cleaning, ice machine repair, gas fireplace repair, oil furnace repair, chimney liner installation, mold in air ducts, range hood installation, whole house fan installation, blower door test.
+
+## 2026-12-09: US cities 5,000+ master list
+- 4,876 incorporated cities at 5,000+ (Census Vintage 2024), plus 30 that were 5,000+ in 2020; 1,575 towns/townships (12 states); 1,902 unincorporated CDPs (ACS 2020-2024).
+- Sources: Census sub-est2024.csv (2024 estimate + April 2020 base) and ACS 5-year 2020-2024 table B01003. File: research/data/us-cities-5000-2026-12-09.xlsx. Sheet: https://claude.ai/artifact/GCpb1vdiiDYRTWJkw2FzLw
