@@ -129,3 +129,8 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 python3 src/build.py   # writes /site
 python3 src/audit.py   # must report 0 failed
 ```
+
+## 2026-12-09: HVAC service taxonomy sheet
+- Built a full taxonomy (19 groups, 136 micro-services) with Semrush US volume + KD for each target keyword: https://claude.ai/artifact/YG3ou3YnpxZMJ75JCgrrPG
+- 87 new keyword lookups logged in research/taxonomy-keywords-2026-12-09.md
+- Top gaps (no page, good volume, low KD): dryer vent cleaning, ice machine repair, gas fireplace repair, oil furnace repair, chimney liner installation, mold in air ducts, range hood installation, whole house fan installation, blower door test.
