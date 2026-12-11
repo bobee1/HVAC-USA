@@ -1,6 +1,6 @@
 # STATUS — ComfortRoute (comfortroute.us)
 
-_Last updated: 2026-12-05 (after Phase 4, batch 1)_
+_Last updated: 2026-12-10_
 
 Nationwide HVAC website covering HVAC and all its sub-services, in every US state and city. Static site, built from `src/` into `site/`, hosted on Cloudflare Pages. Calls route to the owner's business. Owner: Anjam Javed.
 
@@ -20,12 +20,15 @@ Nationwide HVAC website covering HVAC and all its sub-services, in every US stat
 
 - **Phase 4, batch 1 (complete):** city guides for the 50 largest U.S. cities (`/locations/{state}/{city}/`), 1,344–1,578 words each, 60%+ unique, linked from state pages, the Locations hub and nearby cities.
 
-## Current
+## Current (2026-12-10)
 
-- Phases 1–3 and Phase 4 batch 1 are pushed to GitHub (128 pages; audit 1,649 checks, 0 failed).
-- **Waiting on the owner:** a phone number (`src/data/site.json`), lead inbox email, domain registration, Cloudflare Pages connection and Resend environment variables.
+- **Live build: 165 pages** (164 in sitemap + 404): home, services index, locations index, 5 service hubs, 38 service pages, 51 state pages, 50 city pages, 10 city + service pages, 7 legal/info pages. Audit 0 failed.
+- **City pages:** all 50 rebuilt to 2,000+ words with local research (see list below). Each has a neighborhoods/nearby-areas section. **No ZIP code lists yet** (pages only ask for the visitor's ZIP).
+- **City + service pages (Step 5 pilot, done):** furnace repair in Denver, Colorado Springs, Chicago, Philadelphia, Minneapolis, Portland, Houston, Milwaukee, Omaha; boiler repair in Chicago.
+- **Research done 2026-12-09:** HVAC service taxonomy Sheet (19 groups, 136 micro-services, Semrush volume + KD) and US cities 5,000+ master list (4,876 cities, 1,575 towns/townships, 1,902 CDPs; Census 2024, 2020 base, ACS 2020-2024). See sections at the bottom.
+- **Waiting on the owner:** phone number (`src/data/site.json`), lead inbox email, domain registration, Cloudflare Pages connection, Resend environment variables.
 
-## Upgrade in progress (owner chose option C)
+## City page upgrade (owner chose option C) — complete
 Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SERP, competitor pages, checked local facts (permits, utility rebates, climate, events), a city photo, and hand-written copy in `src/content/locations/{state}/{city}.html`. Research notes go in `research/cities/`.
 - Done: **Houston** (2,588 words vs competitors ≈1,000–2,300), **Phoenix** (2,636 vs ≈650–1,200), **Los Angeles** (2,225 vs ≈1,100–1,250), **Dallas** (2,125 vs ≈966–1,405).
 - San Antonio, TX — done 2026-12-06 (~2,336 words)
@@ -117,11 +120,13 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 - Furnace repair Omaha (/locations/nebraska/omaha/furnace-repair/) page — done 2026-12-07 (~2010 words)
 - Next: Step 5 next batch: furnace repair Indianapolis/Columbus/Detroit (Semrush checked), or other services
 
-## Coming next
+## Coming next (owner to choose order)
 
-1. **Phase 4, batch 2+:** cities ranked 52–150, then smaller cities and towns state by state, each with its own data and 60%+ unique.
-2. **Phase 5, glossary (50+ terms) and blog** (cost guides and troubleshooting posts per the blog rules doc).
-3. **Phase 6:** full-site audit, Lighthouse check and launch checklist.
+1. **ZIP code coverage:** add an accurate "ZIP codes we cover" list to each city page from the Census ZCTA-to-place relationship file.
+2. **Gap service pages** from the taxonomy Sheet (top: dryer vent cleaning, ice machine repair, gas fireplace repair, oil furnace repair, chimney liner, mold in air ducts, range hood, whole house fan, blower door test).
+3. **Phase 4, batch 2+:** next cities from the 5,000+ master list, ranked by population and climate.
+4. **Step 5 next batch:** city + service pages (furnace repair Indianapolis, Columbus, Detroit — Semrush checked).
+5. **Phase 5:** glossary (50+ terms) and blog. **Phase 6:** full-site audit, Lighthouse, launch checklist.
 
 ## How to build
 
