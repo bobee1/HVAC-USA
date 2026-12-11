@@ -149,3 +149,5 @@ th{background:var(--soft);color:var(--navy-2)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .grid + p{margin-top:18px}
+
+.zip-list{font-variant-numeric:tabular-nums;line-height:1.9;word-spacing:.15em}

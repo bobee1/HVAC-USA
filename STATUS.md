@@ -23,7 +23,7 @@ Nationwide HVAC website covering HVAC and all its sub-services, in every US stat
 ## Current (2026-12-10)
 
 - **Live build: 165 pages** (164 in sitemap + 404): home, services index, locations index, 5 service hubs, 38 service pages, 51 state pages, 50 city pages, 10 city + service pages, 7 legal/info pages. Audit 0 failed.
-- **City pages:** all 50 rebuilt to 2,000+ words with local research (see list below). Each has a neighborhoods/nearby-areas section. **No ZIP code lists yet** (pages only ask for the visitor's ZIP).
+- **City pages:** all 50 rebuilt to 2,000+ words with local research (see list below). Each has a neighborhoods/nearby-areas section and a "ZIP codes we serve" section (added 2026-12-10 from the Census 2020 ZCTA-to-place file; rerun `python3 src/add_zips.py` to regenerate).
 - **City + service pages (Step 5 pilot, done):** furnace repair in Denver, Colorado Springs, Chicago, Philadelphia, Minneapolis, Portland, Houston, Milwaukee, Omaha; boiler repair in Chicago.
 - **Research done 2026-12-09:** HVAC service taxonomy Sheet (19 groups, 136 micro-services, Semrush volume + KD) and US cities 5,000+ master list (4,876 cities, 1,575 towns/townships, 1,902 CDPs; Census 2024, 2020 base, ACS 2020-2024). See sections at the bottom.
 - **Waiting on the owner:** phone number (`src/data/site.json`), lead inbox email, domain registration, Cloudflare Pages connection, Resend environment variables.
@@ -122,7 +122,7 @@ Each of the 50 city pages is being rebuilt one at a time: Semrush demand and SER
 
 ## Coming next (owner to choose order)
 
-1. **ZIP code coverage:** add an accurate "ZIP codes we cover" list to each city page from the Census ZCTA-to-place relationship file.
+1. **ZIP code coverage:** done for the 50 city pages (2026-12-10). Repeat for each new city page.
 2. **Gap service pages** from the taxonomy Sheet (top: dryer vent cleaning, ice machine repair, gas fireplace repair, oil furnace repair, chimney liner, mold in air ducts, range hood, whole house fan, blower door test).
 3. **Phase 4, batch 2+:** next cities from the 5,000+ master list, ranked by population and climate.
 4. **Step 5 next batch:** city + service pages (furnace repair Indianapolis, Columbus, Detroit — Semrush checked).
