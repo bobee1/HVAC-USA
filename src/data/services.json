@@ -248,6 +248,14 @@
   "cat": "duct"
  },
  {
+  "slug": "dryer-vent-cleaning",
+  "name": "Dryer Vent Cleaning",
+  "desc": "Full-length dryer vent cleaning with an airflow check, to cut fire risk and long drying times.",
+  "icon": "duct",
+  "live": true,
+  "cat": "duct"
+ },
+ {
   "slug": "commercial-refrigeration-repair",
   "name": "Commercial Refrigeration Repair",
   "desc": "Repair for reach-in and walk-in coolers, freezers, display cases and ice machines in restaurants and stores.",
