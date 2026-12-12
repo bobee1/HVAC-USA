@@ -280,6 +280,14 @@
   "cat": "commercial"
  },
  {
+  "slug": "ice-machine-repair",
+  "name": "Ice Machine Repair",
+  "desc": "Repair, cleaning and sanitizing for commercial ice machines that make too little ice, leak or won't harvest.",
+  "icon": "snow",
+  "live": true,
+  "cat": "commercial"
+ },
+ {
   "slug": "rooftop-hvac-unit",
   "name": "Rooftop HVAC Units",
   "desc": "Repair, replacement and upkeep of packaged rooftop units (RTUs) for commercial buildings.",
