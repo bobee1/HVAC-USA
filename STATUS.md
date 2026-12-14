@@ -26,7 +26,7 @@ Nationwide HVAC website covering HVAC and all its sub-services, in every US stat
 - **City pages:** all 50 rebuilt to 2,000+ words with local research (see list below). Each has a neighborhoods/nearby-areas section and a "ZIP codes we serve" section (added 2026-12-10 from the Census 2020 ZCTA-to-place file; rerun `python3 src/add_zips.py` to regenerate).
 - **City + service pages (Step 5 pilot, done):** furnace repair in Denver, Colorado Springs, Chicago, Philadelphia, Minneapolis, Portland, Houston, Milwaukee, Omaha; boiler repair in Chicago.
 - **Research done 2026-12-09:** HVAC service taxonomy Sheet (19 groups, 136 micro-services, Semrush volume + KD) and US cities 5,000+ master list (4,876 cities, 1,575 towns/townships, 1,902 CDPs; Census 2024, 2020 base, ACS 2020-2024). See sections at the bottom.
-- **Live 2026-12-13:** comfortroute.us on Cloudflare Pages (project comfortroute; pages.dev copy noindexed).
+- **Live 2026-12-13:** comfortroute.us on Cloudflare Pages (project comfortroute; pages.dev copy noindexed). Google Search Console + Bing Webmaster set up, sitemap submitted; GA4 G-V7Z674NXL0 on all pages (2026-12-14).
 - **Waiting on the owner:** phone number (`src/data/site.json`), lead inbox email, Resend environment variables.
 
 ## City page upgrade (owner chose option C) — complete

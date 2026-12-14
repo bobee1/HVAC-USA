@@ -375,6 +375,11 @@ def breadcrumb_html(page):
             parts.append(f'<li><a href="{path}">{name}</a></li>')
     return f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{"".join(parts)}</ol></nav>'
 
+def ga_head():
+    gid = SITE.get("ga4_id")
+    return f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script><script src="/assets/ga.js"></script>' if gid else ""
+
+
 def render(page):
     body = expand(page["body"], page)
     if page.get("service"):
@@ -401,6 +406,7 @@ def render(page):
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <style>{CSS}</style>
 {schema}
+{ga_head()}
 </head><body class="{page.get("body_class", "")}">
 <a class="skip" href="#main">Skip to content</a>
 {nav()}
@@ -448,6 +454,8 @@ def build():
     shutil.copytree(SRC / "assets/icons", OUT / "assets/icons")
     js = (SRC / "assets/site.js").read_text()
     write(OUT / "assets/site.js", js)
+    if SITE.get("ga4_id"):
+        write(OUT / "assets/ga.js", (SRC / "assets/ga.js").read_text().replace("GA_ID", SITE["ga4_id"]))
     for page in PAGES:
         out = OUT / ("404.html" if page["path"] == "/404/" else page["path"].strip("/") + "/index.html" if page["path"] != "/" else "index.html")
         write(out, render(page))
